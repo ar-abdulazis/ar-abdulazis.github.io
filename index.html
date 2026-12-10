@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Dasar & Identitas Halaman -->
+  <title>Asep Ropi Abdul Ajis — Web Development &amp; Pattern Engineering</title>
+  <meta name="description" content="Portofolio resmi Asep Ropi Abdul Ajis (ar-abdulazis) — Pengembangan Web Modular, Otomasi Sistem, dan Rekayasa Pola Garmen 2D/3D." />
+  <meta name="keywords" content="Asep Ropi Abdul Ajis, ar-abdulazis, Web Development, Otomasi Sistem, Pola Garmen, Seamly2D, CLO 3D, Portofolio" />
+  <meta name="author" content="Asep Ropi Abdul Ajis" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ar-abdulazis.github.io/" />
+
+  <!-- Favicon & Warna UI Browser Mobile -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+  <!-- Open Graph (WhatsApp, Telegram, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="ar.abdulazis" />
+  <meta property="og:title" content="Asep Ropi Abdul Ajis — Web Development &amp; Pattern Engineering" />
+  <meta property="og:description" content="Menjembatani rekayasa perangkat lunak, otomasi alur kerja, dan perancangan pola garmen 2D/3D yang presisi." />
+  <meta property="og:url" content="https://ar-abdulazis.github.io/" />
+  <!-- Opsional: aktifkan baris di bawah setelah menyiapkan gambar banner 1200x630 px -->
+  <!-- <meta property="og:image" content="https://ar-abdulazis.github.io/assets/img/og-banner.png" /> -->
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Asep Ropi Abdul Ajis — Web Development &amp; Pattern Engineering" />
+  <meta name="twitter:description" content="Menjembatani rekayasa perangkat lunak, otomasi alur kerja, dan perancangan pola garmen 2D/3D yang presisi." />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Navigasi Utama -->
+  <header class="site-header">
+    <nav class="container nav-wrapper" aria-label="Navigasi Utama">
+      <a href="#" class="brand">ar.abdulazis<span>.</span></a>
+      <div class="nav-actions">
+        <ul class="nav-links">
+          <li><a href="#keahlian">Keahlian</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kanal">Kanal</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+        <button id="theme-toggle" class="btn-icon" aria-label="Ubah tema warna" title="Ganti tema terang/gelap">
+          ☀️
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="container hero-section">
+      <p class="eyebrow">Bandung, Jawa Barat &bull; Systems &amp; Pattern Craft</p>
+      <h1>Menjembatani Rekayasa Perangkat Lunak &amp; Presisi Pola Garmen.</h1>
+      <p class="hero-desc">
+        Saya <strong>Asep Ropi Abdul Ajis</strong>. Mengembangkan aplikasi web modular, skrip otomasi alur kerja, serta perancangan pola garmen 2D/3D yang terukur dan siap produksi.
+      </p>
+      <div class="hero-cta">
+        <a href="#proyek" class="btn btn-primary">Jelajahi Proyek</a>
+        <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Profil GitHub</a>
+      </div>
+    </section>
+
+    <!-- Ringkasan Fokus Keahlian -->
+    <section id="keahlian" class="container section-block">
+      <h2 class="section-title">Fokus &amp; Pendekatan Kerja</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Web &amp; Otomasi Sistem</h3>
+          <p>
+            Pengembangan aplikasi full-stack ringan (PHP, Python, JavaScript), Google Apps Script untuk pelacakan operasional, serta lingkungan terminal Linux/WSL2 yang terotomasi.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Rekayasa Pola &amp; Produksi Garmen</h3>
+          <p>
+            Pembuatan pola manual dan digital parametrik (Seamly2D, CorelDRAW, CLO 3D), *reverse-engineering* ukuran garmen, serta standar kendali mutu dan efisiensi lini finishing.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Dokumentasi &amp; Edukasi Terstruktur</h3>
+          <p>
+            Penyusunan basis pengetahuan teknis mandiri (MediaWiki) dan panduan praktis berbasis prinsip Pareto (80/20) untuk mempercepat penguasaan keterampilan teknis.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Daftar Proyek Pilihan -->
+    <section id="proyek" class="container section-block">
+      <div class="section-header">
+        <h2 class="section-title">Proyek &amp; Inisiatif Pilihan</h2>
+        <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+          <button type="button" class="filter-btn is-active" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" data-filter="web">Web &amp; Otomasi</button>
+          <button type="button" class="filter-btn" data-filter="pola">Pola Garmen</button>
+          <button type="button" class="filter-btn" data-filter="dokumentasi">Dokumentasi</button>
+        </div>
+      </div>
+
+<div class="card-grid">
+        <article class="card" data-category="web">
+          <div class="card-meta">
+            <span class="card-tag">Web &amp; Otomasi</span>
+          </div>
+          <h3>LocalDock</h3>
+          <p>
+            Orkestrator lingkungan pengembangan lokal modular untuk Windows dengan fitur snapshot database otomatis, perbaikan satu klik, dan manajemen multi-port tanpa dialog pop-up.
+          </p>
+          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+            <li class="tech-badge">Windows</li>
+            <li class="tech-badge">MySQL/MariaDB</li>
+            <li class="tech-badge">Apache/Nginx</li>
+          </ul>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
+        </article>
+
+        <article class="card" data-category="web">
+          <div class="card-meta">
+            <span class="card-tag">Web &amp; Otomasi</span>
+          </div>
+          <h3>Neural Terminal &amp; Skrip Otomasi</h3>
+          <p>
+            Kustomisasi lingkungan Zsh pada Termux Android dilengkapi skrip pencadangan otomatis, manajemen konfigurasi, dan utilitas baris perintah untuk produktivitas harian.
+          </p>
+          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+            <li class="tech-badge">Termux</li>
+            <li class="tech-badge">Zsh</li>
+            <li class="tech-badge">Shell Script</li>
+          </ul>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
+        </article>
+
+        <article class="card" data-category="web">
+          <div class="card-meta">
+            <span class="card-tag">Web &amp; Otomasi</span>
+          </div>
+          <h3>Silsilahku</h3>
+          <p>
+            Aplikasi manajemen keluarga dan pencatatan kemitraan terintegrasi berbasis web dan Android dengan antarmuka minimalis yang responsif.
+          </p>
+          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+            <li class="tech-badge">Web</li>
+            <li class="tech-badge">Android</li>
+            <li class="tech-badge">Responsive UI</li>
+          </ul>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
+        </article>
+
+        <article class="card" data-category="pola">
+          <div class="card-meta">
+            <span class="card-tag">Pola Garmen</span>
+          </div>
+          <h3>Alur Rancang &amp; Pola CAD</h3>
+          <p>
+            Dokumentasi pembuatan pola manual dan digital parametrik (Seamly2D, CorelDRAW, CLO 3D), *reverse-engineering* ukuran garmen, serta standar konstruksi jahitan siap produksi.
+          </p>
+          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+            <li class="tech-badge">Seamly2D</li>
+            <li class="tech-badge">CorelDRAW</li>
+            <li class="tech-badge">CLO 3D</li>
+          </ul>
+          <a href="#kontak" class="card-link">Terhubung untuk Diskusi &rarr;</a>
+        </article>
+
+        <article class="card" data-category="dokumentasi">
+          <div class="card-meta">
+            <span class="card-tag">Dokumentasi</span>
+          </div>
+          <h3>Notepedia (Knowledge Base)</h3>
+          <p>
+            Sistem dokumentasi teknis offline berbasis MediaWiki untuk mencatat jurnal pengembangan pola garmen, log produksi, dan arsitektur perangkat lunak.
+          </p>
+          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+            <li class="tech-badge">MediaWiki</li>
+            <li class="tech-badge">Wikitext</li>
+            <li class="tech-badge">XAMPP</li>
+          </ul>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Pelajari Struktur &rarr;</a>
+        </article>
+
+        <article class="card" data-category="dokumentasi">
+          <div class="card-meta">
+            <span class="card-tag">Dokumentasi</span>
+          </div>
+          <h3>Code Index</h3>
+          <p>
+            Dokumentasi dan panduan praktis seputar pengaturan Termux, perintah dasar Linux, serta pemrograman pemula yang disusun sistematis per bab.
+          </p>
+          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+            <li class="tech-badge">Linux</li>
+            <li class="tech-badge">Termux</li>
+            <li class="tech-badge">Panduan Teknis</li>
+          </ul>
+          <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="card-link">Kunjungi Blog &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kanal Edukasi & Publikasi -->
+    <section id="kanal" class="container section-block">
+      <h2 class="section-title">Publikasi &amp; Kanal Pembelajaran</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Code Index</h3>
+          <p>
+            Dokumentasi dan panduan praktis seputar pengaturan Termux, perintah dasar Linux, serta pemrograman pemula yang disusun sistematis per bab.
+          </p>
+          <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="card-link">Kunjungi Blog &rarr;</a>
+        </article>
+
+        <article class="card">
+          <h3>Alur Rancang</h3>
+          <p>
+            Ruang dokumentasi proses desain pakaian, konstruksi jahitan, dan transformasi pembuatan pola manual ke perangkat lunak CAD 2D/3D.
+          </p>
+          <a href="#kontak" class="card-link">Terhubung untuk Diskusi &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Kontak -->
+  <footer id="kontak" class="site-footer">
+    <div class="container">
+      <p>
+        Terbuka untuk diskusi teknis seputar pengembangan web, otomasi alur kerja, maupun rekayasa pola garmen.
+      </p>
+      <p style="margin-top: 0.5rem;">
+        &copy; 2026 Asep Ropi Abdul Ajis (<a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">@ar-abdulazis</a>).
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
