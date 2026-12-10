@@ -3,24 +3,32 @@
   const toggleBtn = document.getElementById("theme-toggle");
   const STORAGE_KEY = "preferred-theme";
 
-  if (!toggleBtn) return;
-
   function applyTheme(theme) {
-    htmlEl.setAttribute("data-theme", theme);
-    const isDark = theme === "dark";
-    toggleBtn.textContent = isDark ? "☀️" : "🌙";
-    toggleBtn.setAttribute(
-      "aria-label",
-      isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap",
-    );
-    toggleBtn.setAttribute(
-      "title",
-      isDark ? "Ubah ke tema terang" : "Ubah ke tema gelap",
-    );
+    const validTheme = theme === "light" ? "light" : "dark";
+    htmlEl.setAttribute("data-theme", validTheme);
+    const isDark = validTheme === "dark";
+
+    if (toggleBtn) {
+      toggleBtn.textContent = isDark ? "☀️" : "🌙";
+      toggleBtn.setAttribute(
+        "aria-label",
+        isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap"
+      );
+      toggleBtn.setAttribute(
+        "title",
+        isDark ? "Ubah ke tema terang" : "Ubah ke tema gelap"
+      );
+    }
   }
 
-  // Prioritas: 1) pilihan tersimpan pengguna, 2) atribut awal di HTML
-  const savedTheme = localStorage.getItem(STORAGE_KEY);
+  // Inisialisasi tema (aman meskipun dibuka via file:// atau tanpa localStorage)
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem(STORAGE_KEY);
+  } catch (_) {
+    savedTheme = null;
+  }
+
   const initialTheme =
     savedTheme === "dark" || savedTheme === "light"
       ? savedTheme
@@ -28,62 +36,29 @@
 
   applyTheme(initialTheme);
 
-  toggleBtn.addEventListener("click", () => {
-    const currentTheme = htmlEl.getAttribute("data-theme");
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-    applyTheme(nextTheme);
-    localStorage.setItem(STORAGE_KEY, nextTheme);
-  });
-})();
-
-(() => {
-  const htmlEl = document.documentElement;
-  const toggleBtn = document.getElementById("theme-toggle");
-  const STORAGE_KEY = "preferred-theme";
-
-  function applyTheme(theme) {
-    htmlEl.setAttribute("data-theme", theme);
-    const isDark = theme === "dark";
-
-    if (toggleBtn) {
-      toggleBtn.textContent = isDark ? "☀️" : "🌙";
-      toggleBtn.setAttribute(
-        "aria-label",
-        isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap",
-      );
-      toggleBtn.setAttribute(
-        "title",
-        isDark ? "Ubah ke tema terang" : "Ubah ke tema gelap",
-      );
-    }
-  }
-
   if (toggleBtn) {
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
-    const initialTheme =
-      savedTheme === "dark" || savedTheme === "light"
-        ? savedTheme
-        : htmlEl.getAttribute("data-theme") || "dark";
-
-    applyTheme(initialTheme);
-
     toggleBtn.addEventListener("click", () => {
       const currentTheme = htmlEl.getAttribute("data-theme");
       const nextTheme = currentTheme === "dark" ? "light" : "dark";
       applyTheme(nextTheme);
-      localStorage.setItem(STORAGE_KEY, nextTheme);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, nextTheme);
+      } catch (_) {
+        // Abaikan jika browser membatasi akses localStorage
+      }
     });
   }
 
-  // Filter kategori proyek
+  // Filter kategori proyek (hanya aktif jika elemen filter ada di halaman)
   const filterBar = document.querySelector(".filter-bar");
   const projectCards = Array.from(
-    document.querySelectorAll("#proyek .card[data-category]"),
+    document.querySelectorAll("#proyek .card[data-category]")
   );
 
   if (filterBar && projectCards.length > 0) {
     const filterButtons = Array.from(
-      filterBar.querySelectorAll(".filter-btn[data-filter]"),
+      filterBar.querySelectorAll(".filter-btn[data-filter]")
     );
 
     filterBar.addEventListener("click", (event) => {
