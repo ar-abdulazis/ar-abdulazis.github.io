@@ -81,4 +81,25 @@
       });
     });
   }
+
+  // Tombol kembali ke atas (berdiri sendiri, tidak bergantung pada .filter-bar)
+  const backToTopBtn = document.getElementById("back-to-top");
+  const SCROLL_THRESHOLD = 200;
+
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      const shouldShow = window.scrollY > SCROLL_THRESHOLD;
+      backToTopBtn.classList.toggle("is-visible", shouldShow);
+    };
+
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    });
+  }
 })();
