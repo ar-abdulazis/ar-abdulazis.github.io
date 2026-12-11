@@ -5,37 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Dasar & Identitas Halaman -->
-  <title>Asep Ropi Abdul Ajis — Web Development &amp; Pattern Engineering</title>
-  <meta name="description" content="Portofolio resmi Asep Ropi Abdul Ajis (ar-abdulazis) — Pengembangan Web Modular, Otomasi Sistem, dan Rekayasa Pola Garmen 2D/3D." />
-  <meta name="keywords" content="Asep Ropi Abdul Ajis, ar-abdulazis, Web Development, Otomasi Sistem, Pola Garmen, Seamly2D, CLO 3D, Portofolio" />
-  <meta name="author" content="Asep Ropi Abdul Ajis" />
+<title>Asep Ropi Abdul Azis — Portofolio Web, Otomasi &amp; Rekayasa Pola Garmen</title>
+<meta name="description"
+    content="Portofolio karya dan sistem oleh Asep Ropi Abdul Azis (ar-abdulazis): pengembangan web & otomasi, rekayasa pola garmen 2D/3D serta alur produksi, dan dokumentasi teknis praktis." />
+<meta name="keywords"
+    content="Asep Ropi Abdul Azis, ar-abdulazis, Portofolio, Web Development, Otomasi, Pola Garmen, Seamly2D, CorelDRAW, CLO 3D, Produksi Garmen" />
+<meta name="author" content="Asep Ropi Abdul Azis" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ar-abdulazis.github.io/" />
 
   <!-- Favicon & Warna UI Browser Mobile -->
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
   <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
-  <!-- Open Graph (WhatsApp, Telegram, LinkedIn, Facebook) -->
+<!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="ar.abdulazis" />
-  <meta property="og:title" content="Asep Ropi Abdul Ajis — Web Development &amp; Pattern Engineering" />
-  <meta property="og:description" content="Menjembatani rekayasa perangkat lunak, otomasi alur kerja, dan perancangan pola garmen 2D/3D yang presisi." />
-  <meta property="og:url" content="https://ar-abdulazis.github.io/" />
-  <!-- Opsional: aktifkan baris di bawah setelah menyiapkan gambar banner 1200x630 px -->
-  <!-- <meta property="og:image" content="https://ar-abdulazis.github.io/assets/img/og-banner.png" /> -->
+<meta property="og:title" content="Asep Ropi Abdul Azis — Portofolio Web, Otomasi &amp; Rekayasa Pola Garmen" />
+<meta property="og:description"
+    content="Membangun sistem kerja, aplikasi web dan otomasi, serta pola dan alur produksi garmen yang rapi dan terukur." />
+<meta property="og:url" content="https://ar-abdulazis.github.io/" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Asep Ropi Abdul Ajis — Web Development &amp; Pattern Engineering" />
-  <meta name="twitter:description" content="Menjembatani rekayasa perangkat lunak, otomasi alur kerja, dan perancangan pola garmen 2D/3D yang presisi." />
+<meta name="twitter:title" content="Asep Ropi Abdul Azis — Portofolio Karya &amp; Sistem" />
+<meta name="twitter:description"
+    content="Pengembangan web dan otomasi, rekayasa pola garmen 2D/3D serta alur produksi, dan dokumentasi teknis praktis." />
 
   <!-- Stylesheet Utama -->
-  <link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
+<!-- Background Animasi Interaktif -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
   <!-- Navigasi Utama -->
   <header class="site-header">
     <nav class="container nav-wrapper" aria-label="Navigasi Utama">
@@ -43,8 +48,9 @@
       <div class="nav-actions">
         <ul class="nav-links">
           <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#perjalanan">Perjalanan</a></li>
           <li><a href="#proyek">Proyek</a></li>
-          <li><a href="#kanal">Kanal</a></li>
+        <li><a href="#dokumentasi">Dokumentasi</a></li>
           <li><a href="#kontak">Kontak</a></li>
         </ul>
         <button id="theme-toggle" class="btn-icon" aria-label="Ubah tema warna" title="Ganti tema terang/gelap">
@@ -57,96 +63,231 @@
   <main>
     <!-- Hero Section -->
     <section id="hero" class="container hero-section">
-      <p class="eyebrow">Bandung, Jawa Barat &bull; Systems &amp; Pattern Craft</p>
-      <h1>Menjembatani Rekayasa Perangkat Lunak &amp; Presisi Pola Garmen.</h1>
+    <p class="eyebrow">Portofolio Karya &amp; Sistem &bull; Web, Otomasi &amp; Garment</p>
+    <h1>Membangun sistem kerja, aplikasi, dan pola garmen yang terukur.</h1>
       <p class="hero-desc">
-        Saya <strong>Asep Ropi Abdul Ajis</strong>. Mengembangkan aplikasi web modular, skrip otomasi alur kerja, serta perancangan pola garmen 2D/3D yang terukur dan siap produksi.
+        Saya <strong>Asep Ropi Abdul Azis</strong>. Saya menggabungkan pengembangan web serta skrip otomasi dengan pengalaman
+        langsung di pembuatan pola garmen, konstruksi jahitan, dan pengelolaan alur kerja produksi.
       </p>
       <div class="hero-cta">
-        <a href="#proyek" class="btn btn-primary">Jelajahi Proyek</a>
-        <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Profil GitHub</a>
+        <a href="#proyek" class="btn btn-primary">Lihat Proyek &amp; Karya</a>
+        <a href="#perjalanan" class="btn btn-secondary">Jejak Perjalanan</a>
       </div>
     </section>
 
-    <!-- Ringkasan Fokus Keahlian -->
+    <!-- Pilar Keahlian Inti -->
     <section id="keahlian" class="container section-block">
-      <h2 class="section-title">Fokus &amp; Pendekatan Kerja</h2>
+    <div class="section-header">
+        <h2 class="section-title">Bidang Keahlian Utama</h2>
+    </div>
       <div class="card-grid">
-        <article class="card">
-          <h3>Web &amp; Otomasi Sistem</h3>
+        <article class="card reveal">
+            <div class="card-meta">
+                <span class="card-tag">Web &amp; Otomasi</span>
+            </div>
+            <h3>Pengembangan Web &amp; Skrip Otomasi</h3>
           <p>
-            Pengembangan aplikasi full-stack ringan (PHP, Python, JavaScript), Google Apps Script untuk pelacakan operasional, serta lingkungan terminal Linux/WSL2 yang terotomasi.
+            Merancang antarmuka web responsif, otomasi lembar kerja dan alur data, serta utilitas baris perintah untuk mempercepat
+            tugas berulang di lingkungan desktop maupun mobile.
           </p>
+        <ul class="tech-list" aria-label="Teknologi dan alat">
+            <li class="tech-badge">HTML / CSS / JS</li>
+            <li class="tech-badge">Python &amp; Shell</li>
+            <li class="tech-badge">Linux / WSL2 / Termux</li>
+        </ul>
         </article>
-        <article class="card">
-          <h3>Rekayasa Pola &amp; Produksi Garmen</h3>
+<article class="card reveal">
+    <div class="card-meta">
+        <span class="card-tag">Pola &amp; Produksi</span>
+    </div>
+    <h3>Rekayasa Pola &amp; Alur Garmen</h3>
           <p>
-            Pembuatan pola manual dan digital parametrik (Seamly2D, CorelDRAW, CLO 3D), *reverse-engineering* ukuran garmen, serta standar kendali mutu dan efisiensi lini finishing.
+            Menyusun pola manual dan digital dari pengukuran maupun pakaian jadi, memahami konstruksi jahitan serta pengoperasian
+            mesin, dan mengelola alur finishing serta kendali mutu.
           </p>
+        <ul class="tech-list" aria-label="Perangkat dan kompetensi">
+            <li class="tech-badge">Seamly2D</li>
+            <li class="tech-badge">CorelDRAW &amp; CLO 3D</li>
+            <li class="tech-badge">Konstruksi &amp; QC</li>
+        </ul>
         </article>
-        <article class="card">
-          <h3>Dokumentasi &amp; Edukasi Terstruktur</h3>
+<article class="card reveal">
+    <div class="card-meta">
+        <span class="card-tag">Dokumentasi</span>
+    </div>
+    <h3>Dokumentasi &amp; Panduan Teknis</h3>
           <p>
-            Penyusunan basis pengetahuan teknis mandiri (MediaWiki) dan panduan praktis berbasis prinsip Pareto (80/20) untuk mempercepat penguasaan keterampilan teknis.
+            Mengubah eksperimen, standar kerja, dan pemecahan masalah teknis menjadi catatan dan panduan praktis yang jelas agar
+            mudah dipelajari maupun diterapkan kembali.
           </p>
+        <ul class="tech-list" aria-label="Fokus dokumentasi">
+            <li class="tech-badge">SOP &amp; Alur Kerja</li>
+            <li class="tech-badge">Panduan Langkah demi Langkah</li>
+            <li class="tech-badge">Knowledge Base</li>
+        </ul>
         </article>
       </div>
     </section>
 
-    <!-- Daftar Proyek Pilihan -->
+    <!-- ================= TIMELINE PERJALANAN ================= -->
+    <section id="perjalanan" class="container section-block">
+        <div class="section-header">
+            <h2 class="section-title">Jejak Perjalanan</h2>
+        </div>
+        <p class="section-subtitle">Dari titik nol hingga arah ke depan — perjalanan belajar, berkarya, dan bertumbuh.</p>
+    
+        <div class="timeline" role="list">
+    
+            <div class="timeline-item reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">Awal Mula</span>
+                    <h3>Ketertarikan pada Komputer &amp; Teknologi</h3>
+                    <p>
+                        Ketertarikan pada dunia komputer dan internet tumbuh dari keingintahuan sederhana — membongkar,
+                        mencoba, dan
+                        belajar mandiri hingga terbiasa memecahkan masalah teknis secara autodidak.
+                    </p>
+                    <ul class="tech-list">
+                        <li class="tech-badge">Rasa Ingin Tahu</li>
+                        <li class="tech-badge">Belajar Mandiri</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="timeline-item reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">Fondasi</span>
+                    <h3>Menekuni Dunia Web &amp; Otomasi</h3>
+                    <p>
+                        Mulai membangun fondasi pengembangan web — HTML, CSS, JavaScript, serta Python dan shell — untuk
+                        membuat utilitas
+                        kecil yang mempercepat pekerjaan sehari-hari di desktop maupun mobile.
+                    </p>
+                    <ul class="tech-list">
+                        <li class="tech-badge">HTML / CSS / JS</li>
+                        <li class="tech-badge">Python</li>
+                        <li class="tech-badge">Shell &amp; Termux</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="timeline-item reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">Eksplorasi</span>
+                    <h3>Terjun ke Rekayasa Pola Garmen</h3>
+                    <p>
+                        Mendalami pembuatan pola garmen manual dan digital, memahami konstruksi jahitan, hingga menangani
+                        alur finishing
+                        dan kendali mutu di lingkungan produksi nyata.
+                    </p>
+                    <ul class="tech-list">
+                        <li class="tech-badge">Seamly2D</li>
+                        <li class="tech-badge">CorelDRAW</li>
+                        <li class="tech-badge">CLO 3D</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="timeline-item reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">Berkarya</span>
+                    <h3>Membangun Proyek &amp; Sistem Nyata</h3>
+                    <p>
+                        Menggabungkan dua dunia — web/otomasi dan garmen — menjadi solusi praktis seperti LocalDock,
+                        Silsilahku, serta
+                        utilitas CLI yang dipakai untuk pekerjaan harian dan alur produksi.
+                    </p>
+                    <ul class="tech-list">
+                        <li class="tech-badge">LocalDock</li>
+                        <li class="tech-badge">Silsilahku</li>
+                        <li class="tech-badge">CLI Utils</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="timeline-item reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">Dokumentasi</span>
+                    <h3>Membagikan Ilmu &amp; Pengalaman</h3>
+                    <p>
+                        Menuliskan pelajaran, eksperimen, dan solusi teknis menjadi catatan dan panduan praktis — agar mudah
+                        dipelajari
+                        kembali dan bermanfaat bagi orang lain.
+                    </p>
+                    <ul class="tech-list">
+                        <li class="tech-badge">Blog Teknis</li>
+                        <li class="tech-badge">Tutorial</li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="timeline-item reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">Ke Depan</span>
+                    <h3>Berkembang &amp; Berkolaborasi</h3>
+                    <p>
+                        Membuka arah baru: proyek kolaborasi, pengembangan sistem yang lebih terstruktur, dan integrasi
+                        teknologi web,
+                        otomasi, serta manufaktur garmen digital yang lebih terpadu.
+                    </p>
+                    <ul class="tech-list">
+                        <li class="tech-badge">Kolaborasi</li>
+                        <li class="tech-badge">Sistem Terpadu</li>
+                        <li class="tech-badge">Garmen Digital</li>
+                    </ul>
+                </div>
+            </div>
+    
+        </div>
+    </section>
+    <!-- ================= END TIMELINE ================= -->
+    
+    <!-- Proyek & Karya Terkurasi -->
     <section id="proyek" class="container section-block">
       <div class="section-header">
-        <h2 class="section-title">Proyek &amp; Inisiatif Pilihan</h2>
+        <h2 class="section-title">Proyek &amp; Karya Terpilih</h2>
         <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
           <button type="button" class="filter-btn is-active" data-filter="all">Semua</button>
           <button type="button" class="filter-btn" data-filter="web">Web &amp; Otomasi</button>
-          <button type="button" class="filter-btn" data-filter="pola">Pola Garmen</button>
+        <button type="button" class="filter-btn" data-filter="garment">Garment</button>
           <button type="button" class="filter-btn" data-filter="dokumentasi">Dokumentasi</button>
         </div>
       </div>
 
-<div class="card-grid">
-        <article class="card" data-category="web">
+    <div class="card-grid">
+        <article class="card reveal" data-category="web">
           <div class="card-meta">
             <span class="card-tag">Web &amp; Otomasi</span>
           </div>
           <h3>LocalDock</h3>
           <p>
-            Orkestrator lingkungan pengembangan lokal modular untuk Windows dengan fitur snapshot database otomatis, perbaikan satu klik, dan manajemen multi-port tanpa dialog pop-up.
+            Orkestrator lingkungan pengembangan lokal modular di Windows dengan pencadangan database otomatis, perbaikan cepat, dan
+            pengaturan multi-port tanpa gangguan pop-up.
           </p>
-          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+        <ul class="tech-list" aria-label="Stack dan alat">
             <li class="tech-badge">Windows</li>
-            <li class="tech-badge">MySQL/MariaDB</li>
-            <li class="tech-badge">Apache/Nginx</li>
+            <li class="tech-badge">MySQL / MariaDB</li>
+            <li class="tech-badge">Apache / Nginx</li>
           </ul>
           <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
         </article>
 
-        <article class="card" data-category="web">
+        <article class="card reveal" data-category="web">
           <div class="card-meta">
             <span class="card-tag">Web &amp; Otomasi</span>
           </div>
-          <h3>Neural Terminal &amp; Skrip Otomasi</h3>
+        <h3>Silsilahku</h3>
           <p>
-            Kustomisasi lingkungan Zsh pada Termux Android dilengkapi skrip pencadangan otomatis, manajemen konfigurasi, dan utilitas baris perintah untuk produktivitas harian.
+            Aplikasi manajemen keluarga dan pencatatan kemitraan terintegrasi berbasis web dan Android dengan tampilan bersih dan
+            responsif di berbagai ukuran layar.
           </p>
-          <ul class="tech-list" aria-label="Alat dan teknologi utama">
-            <li class="tech-badge">Termux</li>
-            <li class="tech-badge">Zsh</li>
-            <li class="tech-badge">Shell Script</li>
-          </ul>
-          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
-        </article>
-
-        <article class="card" data-category="web">
-          <div class="card-meta">
-            <span class="card-tag">Web &amp; Otomasi</span>
-          </div>
-          <h3>Silsilahku</h3>
-          <p>
-            Aplikasi manajemen keluarga dan pencatatan kemitraan terintegrasi berbasis web dan Android dengan antarmuka minimalis yang responsif.
-          </p>
-          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+        <ul class="tech-list" aria-label="Stack dan alat">
             <li class="tech-badge">Web</li>
             <li class="tech-badge">Android</li>
             <li class="tech-badge">Responsive UI</li>
@@ -154,87 +295,248 @@
           <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
         </article>
 
-        <article class="card" data-category="pola">
+        <article class="card reveal" data-category="web">
           <div class="card-meta">
-            <span class="card-tag">Pola Garmen</span>
+            <span class="card-tag">Web &amp; Otomasi</span>
           </div>
-          <h3>Alur Rancang &amp; Pola CAD</h3>
+        <h3>Utilitas CLI &amp; Otomasi Alur Kerja</h3>
           <p>
-            Dokumentasi pembuatan pola manual dan digital parametrik (Seamly2D, CorelDRAW, CLO 3D), *reverse-engineering* ukuran garmen, serta standar konstruksi jahitan siap produksi.
+            Kumpulan skrip otomasi, pelacakan data produksi/operasional, dan kustomisasi lingkungan terminal untuk mempercepat
+            pekerjaan harian secara konsisten.
           </p>
-          <ul class="tech-list" aria-label="Alat dan teknologi utama">
+        <ul class="tech-list" aria-label="Stack dan alat">
+            <li class="tech-badge">Python</li>
+            <li class="tech-badge">Shell / Zsh</li>
+            <li class="tech-badge">Termux &amp; Linux</li>
+          </ul>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Lihat di GitHub &rarr;</a>
+        </article>
+
+        <article class="card reveal" data-category="garment">
+          <div class="card-meta">
+            <span class="card-tag">Garment</span>
+          </div>
+        <h3>Pola Garmen 2D/3D &amp; Konstruksi</h3>
+          <p>
+            Pembuatan dan penyesuaian pola busana secara manual maupun digital, pembongkaran ukuran sampel, serta penyelarasan
+            detail jahitan dengan kebutuhan produksi.
+          </p>
+        <ul class="tech-list" aria-label="Stack dan alat">
             <li class="tech-badge">Seamly2D</li>
             <li class="tech-badge">CorelDRAW</li>
             <li class="tech-badge">CLO 3D</li>
           </ul>
-          <a href="#kontak" class="card-link">Terhubung untuk Diskusi &rarr;</a>
+        <a href="#kontak" class="card-link">Diskusi Proyek Garment &rarr;</a>
         </article>
 
-        <article class="card" data-category="dokumentasi">
+        <article class="card reveal" data-category="garment">
+          <div class="card-meta">
+            <span class="card-tag">Garment</span>
+          </div>
+        <h3>Manajemen Finishing &amp; Kendali Mutu</h3>
+          <p>
+            Pengelolaan alur kerja tahap akhir garmen—mencakup pemeriksaan kualitas, perapihan, pengemasan, pencatatan hasil per
+            ukuran, dan koordinasi jadwal tim.
+          </p>
+        <ul class="tech-list" aria-label="Stack dan alat">
+            <li class="tech-badge">Quality Control</li>
+            <li class="tech-badge">Alur Produksi</li>
+            <li class="tech-badge">Rekap Data</li>
+          </ul>
+        <a href="#kontak" class="card-link">Tanyakan Detail &rarr;</a>
+        </article>
+
+        <article class="card reveal" data-category="dokumentasi">
           <div class="card-meta">
             <span class="card-tag">Dokumentasi</span>
           </div>
-          <h3>Notepedia (Knowledge Base)</h3>
+        <h3>Panduan Teknis &amp; Catatan Praktis</h3>
           <p>
-            Sistem dokumentasi teknis offline berbasis MediaWiki untuk mencatat jurnal pengembangan pola garmen, log produksi, dan arsitektur perangkat lunak.
+            Rangkuman tutorial langkah demi langkah seputar pengaturan lingkungan kerja, perintah dasar Linux/Termux, serta catatan
+            sistem yang disusun untuk penggunaan praktis.
           </p>
-          <ul class="tech-list" aria-label="Alat dan teknologi utama">
-            <li class="tech-badge">MediaWiki</li>
-            <li class="tech-badge">Wikitext</li>
-            <li class="tech-badge">XAMPP</li>
+        <ul class="tech-list" aria-label="Stack dan alat">
+            <li class="tech-badge">Linux &amp; Termux</li>
+            <li class="tech-badge">Tutorial Praktis</li>
+            <li class="tech-badge">Dokumentasi</li>
           </ul>
-          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">Pelajari Struktur &rarr;</a>
-        </article>
-
-        <article class="card" data-category="dokumentasi">
-          <div class="card-meta">
-            <span class="card-tag">Dokumentasi</span>
-          </div>
-          <h3>Code Index</h3>
-          <p>
-            Dokumentasi dan panduan praktis seputar pengaturan Termux, perintah dasar Linux, serta pemrograman pemula yang disusun sistematis per bab.
-          </p>
-          <ul class="tech-list" aria-label="Alat dan teknologi utama">
-            <li class="tech-badge">Linux</li>
-            <li class="tech-badge">Termux</li>
-            <li class="tech-badge">Panduan Teknis</li>
-          </ul>
-          <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="card-link">Kunjungi Blog &rarr;</a>
+        <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="card-link">Baca Panduan
+            &rarr;</a>
         </article>
       </div>
     </section>
 
-    <!-- Kanal Edukasi & Publikasi -->
-    <section id="kanal" class="container section-block">
-      <h2 class="section-title">Publikasi &amp; Kanal Pembelajaran</h2>
+    <!-- Cara Kerja & Dokumentasi -->
+    <section id="dokumentasi" class="container section-block">
+        <h2 class="section-title">Pendekatan Kerja &amp; Dokumentasi</h2>
       <div class="card-grid">
-        <article class="card">
-          <h3>Code Index</h3>
+        <article class="card reveal">
+            <h3>Fokus pada Solusi Praktis</h3>
           <p>
-            Dokumentasi dan panduan praktis seputar pengaturan Termux, perintah dasar Linux, serta pemrograman pemula yang disusun sistematis per bab.
-          </p>
-          <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="card-link">Kunjungi Blog &rarr;</a>
+            Setiap proyek dan catatan teknis diarahkan untuk menyelesaikan masalah nyata—baik merapikan alur data, menyederhanakan
+            lingkungan kerja lokal, maupun memastikan pola dan hasil produksi sesuai standar.
+            </p>
         </article>
 
-        <article class="card">
-          <h3>Alur Rancang</h3>
+        <article class="card reveal">
+            <h3>Terstruktur &amp; Mudah Diteruskan</h3>
           <p>
-            Ruang dokumentasi proses desain pakaian, konstruksi jahitan, dan transformasi pembuatan pola manual ke perangkat lunak CAD 2D/3D.
-          </p>
-          <a href="#kontak" class="card-link">Terhubung untuk Diskusi &rarr;</a>
+            Proses kerja dan pembelajaran didokumentasikan secara runtut agar mudah ditinjau ulang, dikembangkan lebih lanjut, atau
+            diserahkan sebagai acuan tim maupun kolaborator.
+            </p>
+            </article>
+            </div>
+            </section>
+            </main>
+            
+            <!-- Cara Kerja & Dokumentasi (sudah ada) -->
+            <section id="dokumentasi" class="container section-block">
+                <!-- ... isi lama tetap ... -->
+            </section>
+            
+            <!-- ================= TIMELINE HORIZONTAL KARIR ================= -->
+            <section id="karir" class="container section-block">
+                <div class="section-header">
+                    <h2 class="section-title">Perjalanan Karir</h2>
+                </div>
+                <p class="section-subtitle">
+                    Rekam jejak kronologis dari tahun ke tahun — pencapaian, peran, dan tonggak penting sepanjang perjalanan
+                    profesional.
+                </p>
+<!-- Kontrol navigasi horizontal -->
+<div class="htimeline-controls">
+    <button type="button" class="htimeline-btn" id="htl-prev" aria-label="Geser ke kiri">&larr;</button>
+    <button type="button" class="htimeline-btn" id="htl-next" aria-label="Geser ke kanan">&rarr;</button>
+</div>
+
+<div class="htimeline-wrapper">
+    <div class="htimeline" id="htimeline" tabindex="0" aria-label="Timeline karir horizontal, dapat digeser">
+
+        <article class="htimeline-item">
+            <div class="htimeline-year">2021</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Awal Belajar Mandiri</h3>
+                <p>Mengenal dasar komputer, internet, dan mulai belajar HTML/CSS secara autodidak dari tutorial gratis.
+                </p>
+                <ul class="tech-list">
+                    <li class="tech-badge">HTML</li>
+                    <li class="tech-badge">CSS</li>
+                </ul>
+            </div>
         </article>
-      </div>
+
+        <article class="htimeline-item">
+            <div class="htimeline-year">2022</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Masuk Dunia Otomasi</h3>
+                <p>Mulai menulis skrip Python &amp; shell untuk mempercepat pekerjaan harian, mengenal Linux dan Termux.
+                </p>
+                <ul class="tech-list">
+                    <li class="tech-badge">Python</li>
+                    <li class="tech-badge">Linux</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="htimeline-item">
+            <div class="htimeline-year">2023</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Terjun ke Industri Garmen</h3>
+                <p>Belajar pola garmen manual &amp; digital, konstruksi jahitan, hingga alur finishing dan QC produksi.
+                </p>
+                <ul class="tech-list">
+                    <li class="tech-badge">Seamly2D</li>
+                    <li class="tech-badge">QC</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="htimeline-item">
+            <div class="htimeline-year">2024</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Membangun Proyek Nyata</h3>
+                <p>Merilis LocalDock, Silsilahku, dan utilitas CLI — menggabungkan web, otomasi, dan kebutuhan produksi.
+                </p>
+                <ul class="tech-list">
+                    <li class="tech-badge">LocalDock</li>
+                    <li class="tech-badge">Silsilahku</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="htimeline-item">
+            <div class="htimeline-year">2025</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Dokumentasi &amp; Berbagi</h3>
+                <p>Menulis blog teknis, panduan praktis, dan mulai membangun portofolio publik di GitHub Pages.</p>
+                <ul class="tech-list">
+                    <li class="tech-badge">Blog</li>
+                    <li class="tech-badge">GitHub Pages</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="htimeline-item">
+            <div class="htimeline-year">2026</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Arah Kolaborasi</h3>
+                <p>Membuka diri untuk proyek kolaborasi, sistem terpadu, dan integrasi garmen digital yang lebih matang.
+                </p>
+                <ul class="tech-list">
+                    <li class="tech-badge">Kolaborasi</li>
+                    <li class="tech-badge">Garmen Digital</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="htimeline-item htimeline-item--future">
+            <div class="htimeline-year">Ke Depan</div>
+            <div class="htimeline-marker" aria-hidden="true"></div>
+            <div class="htimeline-card">
+                <h3>Terus Bertumbuh</h3>
+                <p>Target: sistem terintegrasi web + otomasi + manufaktur digital yang berdampak nyata.</p>
+                <ul class="tech-list">
+                    <li class="tech-badge">Visi</li>
+                    <li class="tech-badge">Dampak</li>
+                </ul>
+            </div>
+        </article>
+
+        </div>
+        <!-- Indikator progres geser -->
+        <div class="htimeline-progress" aria-hidden="true">
+            <span class="htimeline-progress-bar" id="htl-progress"></span>
+        </div>
+        </div>
+        
+        <p class="htimeline-hint">Geser ke samping untuk melihat perjalanan selengkapnya &rarr;</p>
     </section>
+    <!-- ================= END TIMELINE HORIZONTAL ================= -->
+
   </main>
+
 
   <!-- Footer & Kontak -->
   <footer id="kontak" class="site-footer">
     <div class="container">
       <p>
-        Terbuka untuk diskusi teknis seputar pengembangan web, otomasi alur kerja, maupun rekayasa pola garmen.
+        Terbuka untuk diskusi proyek pengembangan web/otomasi, pembuatan pola &amp; alur produksi garmen, maupun kolaborasi
+        teknis.
       </p>
-      <p style="margin-top: 0.5rem;">
-        &copy; 2026 Asep Ropi Abdul Ajis (<a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">@ar-abdulazis</a>).
+    <p style="margin-top: 0.65rem;">
+        <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="card-link">GitHub
+            (@ar-abdulazis)</a> &bull;
+        <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="card-link">Blog
+            Teknis</a>
+    </p>
+    <p style="margin-top: 0.75rem;">
+        &copy; 2026 Asep Ropi Abdul Azis.
       </p>
     </div>
   </footer>
