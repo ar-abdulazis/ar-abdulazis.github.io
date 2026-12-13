@@ -1,66 +1,30 @@
 {
-  "last_updated": "2026-12-14T10:00:00Z",
+  "last_updated": "2026-12-14T12:00:00Z",
   "ebooks": [
     {
-      "id": "ebook-1",
-      "title": "Panduan Linux Dasar",
-      "excerpt": "Pengenalan Linux untuk pemula — dari terminal, file system, sampai perintah dasar yang sering dipakai sehari-hari.",
+      "id": "ebook-termux-handbook",
+      "title": "Termux Handbook — Belajar Termux di Cloud",
+      "excerpt": "Dari nol sampai menghasilkan — panduan lengkap mengubah Termux di HP menjadi laboratorium belajar, alat kerja, dan sumber penghasilan. 10 bab, 5 mini-proyek portofolio, dan rencana 30 hari.",
       "category": "linux",
-      "pages": 45,
-      "readTime": "± 1.5 jam",
+      "pages": 25,
+      "readTime": "± 3 jam",
       "type": "gratis",
       "thumbnail": "",
-      "file": "files/ebook-1-gratis.pdf",
+      "file": "files/Code-Index-Termux-Handbook.pdf",
+      "author": "Abdul Azis",
+      "publisher": "Code Index™",
+      "edition": "Edisi 1 · 2026",
       "highlights": [
-        "Dasar terminal & perintah esensial",
-        "Struktur file system Linux",
-        "Manajemen user & permission",
-        "Package manager & instalasi software"
-      ]
-    },
-    {
-      "id": "ebook-2",
-      "title": "Pola Garmen Lengkap",
-      "excerpt": "Dari pengukuran sampai pola digital — panduan lengkap rekayasa pola garmen dengan Seamly2D & CLO 3D, disertai studi kasus nyata.",
-      "category": "garmen",
-      "pages": 120,
-      "readTime": "± 4 jam",
-      "type": "premium",
-      "thumbnail": "",
-      "file": "files/ebook-2-sample.pdf",
-      "buyUrl": "https://lynk.id/ar.abdulazis/pola-garmen-lengkap",
-      "price": "Rp 50.000",
-      "rating": 4.9,
-      "ratingCount": 27,
-      "soldCount": 143,
-      "highlights": [
-        "Cara mengukur tubuh yang presisi",
-        "Digitalisasi pola dengan Seamly2D",
-        "Simulasi 3D dengan CLO 3D",
-        "Studi kasus 5 jenis pakaian"
+        "10 bab dari fondasi Termux sampai diagnostik sistem",
+        "3 jalur karier: Linux Admin, Ethical Hacker, Bisnis Digital",
+        "5 mini-proyek portofolio siap pakai",
+        "Rencana belajar 30 hari yang terstruktur",
+        "Prinsip Pareto 20/80 — fokus pada perintah inti"
       ],
       "testimonial": {
-        "text": "Akhirnya paham cara bikin pola yang pas tanpa harus bolak-balik fitting.",
-        "author": "Seorang Penjahit"
-      },
-      "guarantee": "File dijamin bisa diakses. Ada masalah? Hubungi saya untuk solusi."
-    },
-    {
-      "id": "ebook-3",
-      "title": "Skrip Otomasi Python",
-      "excerpt": "Kumpulan skrip Python siap pakai untuk otomasi file, backup, dan alur kerja harian — tinggal copy, edit, jalankan.",
-      "category": "otomasi",
-      "pages": 30,
-      "readTime": "± 1 jam",
-      "type": "gratis",
-      "thumbnail": "",
-      "file": "files/ebook-3-gratis.pdf",
-      "highlights": [
-        "Rename file massal dengan pola",
-        "Backup otomatis ke folder tanggal",
-        "Ekstrak & kompres arsip",
-        "Monitoring folder dengan watchdog"
-      ]
+        "text": "Bukan kamus perintah — ini peta jalan untuk mengubah HP menjadi alat kerja dan sumber penghasilan.",
+        "author": "Dari kata pengantar"
+      }
     }
   ]
 }
