@@ -1,16 +1,294 @@
 {
-  "last_updated": "2026-12-14T00:00:00Z",
+  "last_updated": "2026-12-13T17:44:40.070Z",
   "source": "https://codeindex-dev.blogspot.com",
+  "total": 18,
   "posts": [
     {
-      "id": "tag:blogger.com,1999:blog-xxx.post-123",
-      "title": "Membangun LocalDock dari Nol",
-      "url": "https://codeindex-dev.blogspot.com/2026/12/membangun-localdock.html",
-      "thumbnail": "https://blogger.googleusercontent.com/img/...",
-      "excerpt": "Orkestrator lingkungan pengembangan lokal...",
-      "date": "2026-12-13",
-      "category": "web",
-      "tags": ["windows", "mysql", "apache"]
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-4210872542020175243",
+      "title": "Hook Video Coding Makin Keren: Animasi Matrix python, Banner ASCII , TTS , Notifikasi & Suara AI Otomatis di Termux",
+      "url": "https://codeindex-dev.blogspot.com/2026/12/hook-video-coding-makin-keren-animasi.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEia2A1GfVIgacx_zyDcMZBFdxZ4x1VZxYEjkuksVpcjKLFaUkdDmbzyDlywbHhQ_Z3ufxY_9KQxNuXgYN0OytE_OV2NMNxA8NVNx_lRZFJKEJ4n0hVKzkWWawPeT-svWNVNqK-e3Ro4B8xU_4V2L21Cm8B_nQCaBCzFfigDSSFOwT91kcej1xFQOp3b2Q/s400/Hook%20Video%20Coding%20Makin%20Keren%20Animasi%20Matrix%20python,%20Banner%20ASCII%20,%20TTS%20,%20Notifikasi%20&%20Suara%20AI%20Otomatis%20di%20Termux.jfif",
+      "excerpt": ".ci{line-height:1.7;color:inherit;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci,.ci *,.ci h2,.ci h3,.ci p,.ci li,.ci td,.ci th,.ci…",
+      "date": "2026-12-04",
+      "category": "project termux",
+      "tags": [
+        "project termux",
+        "script termux",
+        "termux",
+        "tips - trick"
+      ],
+      "readTime": 6
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-6038324806082373234",
+      "title": "Code Index: Mengatasi Eror \"No command PS1 found\" di Termux Linux",
+      "url": "https://codeindex-dev.blogspot.com/2026/12/code-index-mengatasi-eror-no-command.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJl0pn8zjfCooglLPAN7UiMIBgdw01jwz8ALTEEgCxJVmhvZtu8XvK9UhwVxc4KOhNcTPWhq_PSmBZjk5RcsqGt95jRZWZQfqXmsNb7WmHs6TmnP9wGAQVvwaOr1JKvx0Cm7Dd8e3tRymLqtF1fdnAHGziLpPVmoLegq5qvvN82U53TIzjDlfnJMbrKA/s400/Code%20Index%20Mengatasi%20Eror%20No%20command%20PS1%20found%20di%20Termux%20Linux.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-12-03",
+      "category": "linux & shell",
+      "tags": [
+        "linux & shell",
+        "panduan dasar",
+        "termux",
+        "tips - trick"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-2910575344257083842",
+      "title": "7 Langkah Mudah Agar Artikel Blogspot Cepat Terindeks di Google",
+      "url": "https://codeindex-dev.blogspot.com/2026/12/7-langkah-mudah-agar-artikel-blogspot.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiW3AabnQIIMqXfiA4p_y-4ouZUJHezlLcYt5_F-F30KtZnV66atSvGKMycF8QW4BJtfW0i6CXglgCO0N45GY1As9IyfgfXlnK20t5HpliP-7r1GFUspxIGLBA10a4GHznzzJx0znP1Wx9E3bR5nz9rPQqH3ku_bDouv9hEBkiRC_Kdw-bXUR9sGhr6RQ/s400/7%20Langkah%20Mudah%20Agar%20Artikel%20Blogspot%20Cepat%20Terindeks%20di%20Google.jpg",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-12-02",
+      "category": "konsep dasar",
+      "tags": [
+        "konsep dasar",
+        "panduan dasar",
+        "tips - trick"
+      ],
+      "readTime": 4
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-2942121352652391409",
+      "title": "Code Index: Konfigurasi Privasi Fastfetch di Termux agar Aman Dibagikan (Aman Screenshot)",
+      "url": "https://codeindex-dev.blogspot.com/2026/12/code-index-konfigurasi-privasi.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEYyMIQ3fYbma3RYqiqUswdmplKqWf4bk2ALXG-rzc7KD0rvJ1JCD8lqKtjoMJCTRjDBMhE1c74nIvoWgaGMZPbbBwU0mFQNovd6Rd91qc7wgwmR8q7sZCx0ad3eFjZeEKUGo34fVUR0kxp4LVFa96iPGKXOVeUG-IZM0HU932B6IUk_3rQTyxghGrOA/s400/Code%20Index%20Konfigurasi%20Privasi%20Fastfetch%20di%20Termux%20agar%20Aman%20Dibagikan%20(Aman%20Screenshot).jfif",
+      "excerpt": ".ci{line-height:1.7;color:inherit;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci,.ci *,.ci h2,.ci h3,.ci p,.ci li,.ci td,.ci th,.ci…",
+      "date": "2026-12-01",
+      "category": "script termux",
+      "tags": [
+        "script termux",
+        "termux",
+        "termux handbook",
+        "tips - trick"
+      ],
+      "readTime": 4
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-4586209396530753564",
+      "title": "Cara Install OpenCode di Termux Android: Panduan Lengkap, Solusi Error & Asisten AI Coding Gratis di HP",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/cara-install-opencode-di-termux-android.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9D-Mxr27AWvgz1Ml83mAIZY4aPvtQI94wI72LlNxFx7pzjXYd8_g08EDWUO5SglGQz7kjQTK2sg46KhjcZ95lbNgm5SkEsTikIP7YZiOFf1jp9kuwgz-tiWz2IIYwO71IvovpM39r2hjYDPj2J1aqBQtX5dNKAfcXyEkINmO_UkOla_aUpNW10oDYIA/s400/Cara%20Install%20OpenCode%20di%20Termux%20Android%20Panduan%20Lengkap,%20Solusi%20Error%20&%20Asisten%20AI%20Coding%20Gratis%20di%20HP.jfif",
+      "excerpt": ".oc-article { font-family: inherit; line-height: 1.75; color: inherit; --oc-accent: #2563eb; --oc-warn: #d97706; } .oc-article h2 { margin-top: 1.8em;…",
+      "date": "2026-11-28",
+      "category": "ai tools",
+      "tags": [
+        "ai tools",
+        "linux",
+        "panduan dasar",
+        "termux"
+      ],
+      "readTime": 10
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-2332310265554929326",
+      "title": "Script HTML5 Ucapan Ulang Tahun Interaktif: Panduan Edit & Demo Lengkap",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/script-html5-ucapan-ulang-tahun.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgzFBBILaS995A7jGfhLeVrPef4dytFUIoaQZm5r1DJ4BziAdYQVBlKN5vd7H7yro-NFN6tlOAkUy4wm1OJasmFlAHQGnOUY8WxiA4eQVxK-R7WrX3q2Igm94sJ0X28fVTFJGwYmX3umIzqNnSJA81X86e3xZ-KzSAPJj57Yp_hG8O73CfQcQ-JyeZTA/s400/Script%20HTML5%20Ucapan%20Ulang%20Tahun%20Interaktif%20Panduan%20Edit%20&%20Demo%20Lengkap%20(2).jfif",
+      "excerpt": ".ci-post { font-family: inherit; color: inherit; line-height: 1.75; font-size: 15.5px; } .ci-post h2 { margin: 28px 0 12px; font-size: 20px; font-weight: 700;…",
+      "date": "2026-11-27",
+      "category": "creative",
+      "tags": [
+        "creative",
+        "html - css",
+        "tips - trick",
+        "web demo"
+      ],
+      "readTime": 4
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-73845423601988290",
+      "title": "Code Index: Termux Handbook Bab 10 – Diagnosis Sistem & Audit Keamanan",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-10.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHzDSApiL2Je2eIACtHaHQGFMXFQ32Fy2XPwAwePDLcnUOSCndyRU5DVW5kj2WAcl-sOKphp9iMt4n_Qcqtf6g7YxtbwuiAv4LYlZOBpxvAzSadF2qZOhebzP0P8-V9HJPq9rtPBcocjILX6d3a5FyQteTbbgFLHK_Gj1R7mpGPHm162Xc8VSXr2OPcA/s400/Code%20Index%20Termux%20Handbook%20Bab%2010%20%E2%80%93%20Diagnosis%20Sistem%20&%20Audit%20Keamanan.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-25",
+      "category": "panduan dasar",
+      "tags": [
+        "panduan dasar",
+        "security - pentesting",
+        "termux handbook",
+        "tips - trick"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-8167452947342230097",
+      "title": "Code Index: Termux Handbook Bab 9 – SSH & Koneksi Aman (Mengelola Server dari HP)",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-9-ssh.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgSsaFnZ0XnIflEtGh-TVjuyJMe6S_vYYLFm7zG9hkvV0nboq_E4LBLCGz2H7jeehB5sLIyT0On7-AewrQ16Ja50EoiGV3FIrbbuQ8VVdue8own7MEu0OWEGxO5RxWyTDnBIFJ_hadnMg_tNVxFis7TnTIa1q9egsCaL1aKZBnaR2tEOKPdCojzJsEkQ/s400/Code%20Index%20Termux%20Handbook%20Bab%209%20%E2%80%93%20SSH%20&%20Koneksi%20Aman%20(Mengelola%20Server%20dari%20HP).jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-24",
+      "category": "linux & shell",
+      "tags": [
+        "linux & shell",
+        "panduan dasar",
+        "security - pentesting",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-4095262197484722628",
+      "title": "Code Index: Termux Handbook Bab 8 – Manajemen Storage & Arsip (Kompresi & Izin File)",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-8.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgj8WHW5cgO7A0QA5v12KOmcAF95_-DBbQhly62MIwiTPQjGD9a5b948VfUt8drxVe1Xvqz5HZ46SUXVTkXf-H9XyMixBLAGyey4rWnWInZ9yYgrX9CoU8tSdQSnidDnCs0pOeRWIAuS8Bf5WVn_oayC9gXEFcp0Yerq5y4uVjhik8haDdTo6oJjaD1Zw/s400/Code%20Index%20Termux%20Handbook%20Bab%208%20%E2%80%93%20Manajemen%20Storage%20&%20Arsip%20(Kompresi%20&%20Izin%20File).jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-23",
+      "category": "linux & distro",
+      "tags": [
+        "linux & distro",
+        "panduan dasar",
+        "perintah dasar",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-1940677628078645253",
+      "title": "Code Index: Termux Handbook Bab 7 – Scripting & Otomasi (Dari Pengguna Jadi Pembuat)",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-7.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZLWoHuu6VWu0rAETkhdQY_Jv4B6wBIaeRkoQUWZCVIWe7MK_1Kv4FL2AcSL8gKR0Kp5Jjyxg6yCCfZEeGqQXXSkz5Sw6owQyzchy-gi6i8xkp_dhZvDpaOnylTgYdy8Qg-74Iph5E_HcfurfCojHsCZxwNx-DunG42xHZuvPoxloAhrDvTNAWfW3zPQ/s400/Code%20Index%20Termux%20Handbook%20Bab%207%20%E2%80%93%20Scripting%20&%20Otomasi%20(Dari%20Pengguna%20Jadi%20Pembuat).jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-22",
+      "category": "ai & otomasi",
+      "tags": [
+        "ai & otomasi",
+        "panduan dasar",
+        "script termux",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-5115360551538537187",
+      "title": "Code Index: Termux Handbook Bab 6 – Manipulasi File & Teks Lanjutan",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-6.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9CeyuQoCISA9CiRLUp7FkCBk8zv-mURAvtEepgU8Wip0jpuv96uHYjDUiuPwzZlRBofPcg8IPKpqQtEHvTKj8AFXsKlEut6h4fAdAFKt_r3f69QtTfP1leabcod7jbExKkQOBi1B6XA-Gfk_vSIUJ6fol6erkdmjBFuBws8yoUMLm_m35iuMiMZDIZg/s400/Code%20Index%20Termux%20Handbook%20Bab%206%20%E2%80%93%20Manipulasi%20File%20&%20Teks%20Lanjutan.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-21",
+      "category": "linux & shell",
+      "tags": [
+        "linux & shell",
+        "panduan dasar",
+        "perintah dasar",
+        "termux handbook"
+      ],
+      "readTime": 4
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-3045431699518183187",
+      "title": "Code Index: Seri Belajar Termux - Bab 5: Kontrol Proses dan Skrip Background",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-seri-belajar-termux-bab-5.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhOz3avHbIjoXgMnhStf55t4HGHT6jGrnIBBGHVDZqJdI-tSXsc2FnUE1aBjdZGIgpz_48Z0PVBAsxU6bhFHwP2bqGhMgXQucR-7c58nGoRrtP7RYCBNnWv0e_Rx8bCt0D3TJFlK-BvF7dgglDO9Fvf_8VhsEhj5DqHRnLbMrgOvn2RsnQBmR7ifeoT_Q/s400/Code%20Index%20Seri%20Belajar%20Termux%20-%20Bab%205%20Kontrol%20Proses%20dan%20Skrip%20Background.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-20",
+      "category": "linux & shell",
+      "tags": [
+        "linux & shell",
+        "panduan dasar",
+        "script termux",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-3706245367169764319",
+      "title": "Code Index: Termux Handbook Bab 4 – Komunikasi, Konektivitas & Linux Ubuntu",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-4.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZjmkrNP0az6dKR-VbYba4R2Q5b2i2ObcTNcgnN7wiD6cs2bnn4fcIKuxSG4XPzzexunpSpdLa2iU6MUMl20z2s2dMgbfLTqrM3U3x30vfoc9ajyOHkJDWWPv2shvLxz6lUJaXeg0ylLwRPaTDvEoW8j4_b9s7kkNs3I0_bm3nQ7jKj3NJxzY-HjfDHg/s400/Code%20Index%20Termux%20Handbook%20Bab%204%20%E2%80%93%20Komunikasi,%20Konektivitas%20&%20Linux%20Ubuntu.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-19",
+      "category": "linux & distro",
+      "tags": [
+        "linux & distro",
+        "panduan dasar",
+        "termux",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-3804556264979531055",
+      "title": "Code Index: Termux Handbook Bab 3 – Mengakses Hardware Perangkat",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-3.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuXtQpQq0JLfO62pl_r9nu2gY-jx-1KmfZmRTiK4B0xlxLTyrNkPQ7EjJ5gL1ZZJEfPdslxf36kTuqBz4OqZrsjeSlsU6P3mEahagGrJ3l746itETDQOubE5KsPQZ7S-6RI0cQVLBf1ESQXFAxHJxXCTfW4oVnPn3eNVRYT7FMqEAmyVjpv70XTID5eA/s400/Code%20Index%20Termux%20Handbook%20Bab%203%20%E2%80%93%20Mengakses%20Hardware%20Perangkat.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-18",
+      "category": "panduan dasar",
+      "tags": [
+        "panduan dasar",
+        "project termux",
+        "script termux",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-6994825959197105375",
+      "title": "Code Index: Termux Handbook Bab 2 – Interaksi dengan UI Android (Termux:API)",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/code-index-termux-handbook-bab-2.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQv-oONy9DLauAHR4UB4Io1C0e3KlKcUt35v0r4hlbwV2-_GMrU3t3wrPHS71782Hh3KX8Q-Fx9XoBIx_xkF5oaV8-ql6E1kmFD5M8KppoQcLl9wv7rIGI8TzRRGWjWcNaqOXqkUtNIdlmWhq1w2tQN2hNIqxfUUVZk5-E-xFbyVbJko257VdbU76cWA/s400/Code%20Index%20Termux%20Handbook%20Bab%202%20%E2%80%93%20Interaksi%20dengan%20UI%20Android%20(TermuxAPI).jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-17",
+      "category": "panduan dasar",
+      "tags": [
+        "panduan dasar",
+        "script termux",
+        "termux",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-7201987147829564880",
+      "title": "Code Index: Seri Belajar Termux - Bab 1: Perintah Dasar",
+      "url": "https://codeindex-dev.blogspot.com/2026/11/blog-post.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaowM7yYk9DyWWS4yEcGe3CTS0V39_ANPYqZVfa0lS-zjkGiEC8ZXTf4Fehfsp2PJ55z5hzEaTu7mm9Oki3wyph19jHjXSmAqzJBk67soP-cHqrLdAyCv00k0571u0aAEq8fW7TIAUVwJbrjzn9TSSeJMwi33quNr3pd84hIQZg3tiN_h0RF0n9dEIGw/s400/Termux%20Bab%201%20Dasar.jfif",
+      "excerpt": ".ci{line-height:1.7;--ci-a:#14b88a;--ci-g:#d99a14;--ci-r:#e5484d;--ci-b:#3b82f6}.ci *{box-sizing:border-box}.ci h2{margin:1.7em 0…",
+      "date": "2026-11-16",
+      "category": "panduan dasar",
+      "tags": [
+        "panduan dasar",
+        "perintah dasar",
+        "termux",
+        "termux handbook"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-5793079825235859466",
+      "title": "Termux Cheatsheet Lengkap: Panduan Praktis Terminal Linux di Android",
+      "url": "https://codeindex-dev.blogspot.com/2025/12/termux-cheatsheet-lengkap-panduan.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0VBTmcYN1L45dde3H7hs_oStVWPqxmPZMbFtnSpmSQ6AO_XoUbN59CCubbVJkfZydCxzImmJnpqplMNErcHY9wAHfMVee1RIqck-xXra4-A1NXUNylEsBZJkmSUBtJJpuqn67gkgI-DSyGp4wnqIn1kwq5-GN9uniMpiyKWw_QhWOkGRgfQ6B3NtgOg/s400/Termux%20Cheatsheet%20Lengkap%20Panduan%20Praktis%20Terminal%20Linux%20di%20Android.jfif",
+      "excerpt": "Di era digital saat ini, smartphone tidak lagi hanya digunakan untuk komunikasi. Dengan bantuan aplikasi tertentu, Android bisa berfungsi layaknya komputer…",
+      "date": "2025-12-17",
+      "category": "linux & shell",
+      "tags": [
+        "linux & shell",
+        "panduan dasar",
+        "perintah dasar",
+        "termux"
+      ],
+      "readTime": 3
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-2423044221775414429.post-229542723367963091",
+      "title": "Mengenal Termux & Etika Keamanan Siber – Panduan Pemula dari Nol",
+      "url": "https://codeindex-dev.blogspot.com/2025/12/mengenal-termux-etika-keamanan-siber.html",
+      "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWIE17G9TU4MD_MrcGxYBKWg3zwVqfKiy0FdohOd61brwNzrU0ySEA4TarktdIr5eJX87VU8xk49aCqr9pb2vOpBRuJ7amYc2K0iosuJWOpfPc3UzE79tP-B0DpINEjU7CWmXUk6Zs6UbGBxASjF4LLwKCo_fylntbzdWfU6xP8XwLYIsr6BYx6zX7jA/s400/Mengenal%20Termux%20&%20Etika%20Keamanan%20Siber%20%E2%80%93%20Panduan%20Pemula%20dari%20Nol.jfif",
+      "excerpt": ".ci-post { font-family: inherit; color: inherit; line-height: 1.75; font-size: 15.5px; } .ci-post h2 { margin: 30px 0 12px; font-size: 20px; font-weight: 700;…",
+      "date": "2025-12-15",
+      "category": "linux & shell",
+      "tags": [
+        "linux & shell",
+        "panduan dasar",
+        "security - pentesting",
+        "termux"
+      ],
+      "readTime": 5
     }
   ]
 }
