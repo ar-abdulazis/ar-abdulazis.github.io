@@ -7,15 +7,13 @@
   <title>Asep Ropi Abdul Azis — Web, Otomasi &amp; Rekayasa Pola Garmen</title>
   <meta name="description"
     content="Portofolio Asep Ropi Abdul Azis (ar-abdulazis): pengembangan web & otomasi, rekayasa pola garmen 2D/3D, alur produksi, dan dokumentasi teknis praktis." />
-  <meta name="keywords"
-    content="Asep Ropi Abdul Azis, ar-abdulazis, Portofolio, Web Development, Otomasi, Pola Garmen, Seamly2D, CorelDRAW, CLO 3D" />
   <meta name="author" content="Asep Ropi Abdul Azis" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ar-abdulazis.github.io/" />
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
-  <meta name="theme-color" content="#0a0a12" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
@@ -33,41 +31,35 @@
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
 <body>
-  <!-- Latar galaksi berlapis -->
-  <div class="cosmos-bg" aria-hidden="true">
-    <div class="starfield" id="starfield"></div>
-    <div class="galaxies" id="galaxies"></div>
-    <div class="asteroids" id="asteroids"></div>
-    <div class="comets" id="comets"></div>
-    <div class="nebula-veil"></div>
-  </div>
+  <!-- Background: Binary Reveal + ASCII Shimmer + Pixel Dissolve -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="bg-fade" aria-hidden="true"></div>
 
   <!-- Navigasi -->
   <header class="site-header" id="site-header">
     <nav class="container nav-wrapper" aria-label="Navigasi Utama">
       <a href="#" class="brand" aria-label="ar.abdulazis — Beranda">
-        <span class="brand-logo-wrap" aria-hidden="true">
-          <img src="/assets/img/logo.svg" alt="" class="brand-logo" width="48" height="48" decoding="async" />
-        </span>
-        <span class="brand-text">abdulazis<span class="brand-dot">.</span></span>
+        <span class="brand-prompt" aria-hidden="true">$</span>
+        <span class="brand-text">ar.abdulazis<span class="brand-cursor">_</span></span>
       </a>
 
       <div class="nav-actions">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#keahlian" data-nav>Keahlian</a></li>
-          <li><a href="#perjalanan" data-nav>Perjalanan</a></li>
-          <li><a href="#proyek" data-nav>Proyek</a></li>
-          <li><a href="#dokumentasi" data-nav>Dokumentasi</a></li>
-          <li><a href="#karir" data-nav>Karir</a></li>
-          <li><a href="#kontak" data-nav>Kontak</a></li>
+          <li><a href="#keahlian" data-nav><span class="nav-num">01</span> Keahlian</a></li>
+          <li><a href="#perjalanan" data-nav><span class="nav-num">02</span> Perjalanan</a></li>
+          <li><a href="#proyek" data-nav><span class="nav-num">03</span> Proyek</a></li>
+          <li><a href="#dokumentasi" data-nav><span class="nav-num">04</span> Pendekatan</a></li>
+          <li><a href="#karir" data-nav><span class="nav-num">05</span> Karir</a></li>
+          <li><a href="#kontak" data-nav><span class="nav-num">06</span> Kontak</a></li>
         </ul>
-<button id="theme-toggle" class="btn-icon" aria-label="Ubah tema" title="Ganti tema">
-  <span class="icon-sun" aria-hidden="true">☀</span>
-  <span class="icon-moon" aria-hidden="true">◐</span>
-</button>
 
-<button id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka menu" aria-expanded="false">
-  <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <button id="theme-toggle" class="btn-icon" aria-label="Ubah tema" title="Ganti tema">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">◐</span>
+        </button>
+
+        <button id="nav-toggle" class="btn-icon nav-toggle" aria-label="Buka menu" aria-expanded="false">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
     </nav>
@@ -77,101 +69,145 @@
   <main id="main">
     <!-- HERO -->
     <section id="hero" class="hero-section">
-      <canvas id="blackhole-canvas" aria-hidden="true"></canvas>
-  
-      <!-- Logo pusat lubang hitam (fokus) -->
-      <div class="hero-blackhole-core" aria-hidden="true">
-        <div class="core-halo"></div>
-        <img src="/assets/img/logo.svg" alt="" class="blackhole-logo" width="200" height="200" loading="eager"
-          decoding="async" />
-        <div class="core-ring"></div>
-      </div>
-  
-      <div class="container hero-content">
-        <span class="hero-eyebrow">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="mono">STATUS: TERSEDIA UNTUK KOLABORASI</span>
-        </span>
-  
-        <h1 class="hero-title">
-          <span class="hero-line hero-line-1">Membangun</span>
-          <span class="hero-line hero-line-2"><em>sistem kerja</em>, aplikasi,</span>
-          <span class="hero-line hero-line-3">dan pola garmen</span>
-          <span class="hero-line hero-line-4"><span class="hero-highlight">yang terukur.</span></span>
-        </h1>
-  
-        <p class="hero-desc">
-          Saya <strong>Asep Ropi Abdul Azis</strong> — menggabungkan pengembangan web &amp; otomasi
-          dengan pengalaman langsung di rekayasa pola garmen, konstruksi jahitan, dan alur produksi.
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-prompt">
+            <span class="prompt-symbol">$</span>
+            <span class="prompt-command">whoami</span>
+            <span class="prompt-cursor" aria-hidden="true">▋</span>
+          </div>
+
+          <h1 class="hero-title">
+            Asep Ropi<br />
+            <span class="hero-title-accent">Abdul Azis</span>
+            </h1>
+
+          <p class="hero-role">
+            <span class="role-key">role</span>
+            <span class="role-sep">:</span>
+            <span class="role-value">Web Developer · Automation Engineer · Garment Pattern Engineer</span>
           </p>
 
-        <div class="hero-cta">
-          <a href="#proyek" class="btn btn-primary">
-            <span>Lihat Karya</span><span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="#karir" class="btn btn-ghost">Jejak Karir</a>
+          <p class="hero-desc">
+            Membangun sistem kerja, aplikasi web, dan otomasi yang rapi —
+            dipadukan dengan pengalaman langsung di rekayasa pola garmen,
+            konstruksi jahitan, dan alur produksi yang terukur.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyek" class="btn btn-primary">
+              <span class="btn-bracket">[</span>
+              <span>Lihat Proyek</span>
+              <span class="btn-bracket">]</span>
+              </a>
+            <a href="#karir" class="btn btn-ghost">
+              <span class="btn-bracket">[</span>
+              <span>Jejak Karir</span>
+              <span class="btn-bracket">]</span>
+            </a>
           </div>
-          
-          <dl class="hero-meta">
-            <div>
-              <dt class="mono">BIDANG</dt>
-              <dd>Web · Otomasi · Garmen</dd>
-            </div>
-            <div>
-              <dt class="mono">TOOLS</dt>
-              <dd>Seamly2D · CLO 3D · Python</dd>
-            </div>
-            <div>
-              <dt class="mono">FOKUS</dt>
-              <dd>Solusi praktis &amp; terukur</dd>
-            </div>
-          </dl>
+
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Status: tersedia untuk kolaborasi</span>
           </div>
-          
-          <div class="hero-scroll-hint mono" aria-hidden="true">
-            <span>GULIR</span>
-            <span class="scroll-line"></span>
+<p class="hero-motto">
+  <span class="motto-mark">«</span>
+  Lillah, fillah, billah — berkarya sambil beribadah.
+  <span class="motto-mark">»</span>
+</p>
+</div>
+<aside class="hero-terminal" aria-hidden="true">
+  <div class="terminal-window">
+    <div class="terminal-bar">
+      <span class="terminal-dot dot-red"></span>
+      <span class="terminal-dot dot-yellow"></span>
+      <span class="terminal-dot dot-green"></span>
+      <span class="terminal-title">~/portfolio/profile.md</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line"><span class="line-num">1</span><span class="line-content"><span class="syn-key">#
+                    Profil</span></span></div>
+              <div class="terminal-line"><span class="line-num">2</span><span class="line-content"></span></div>
+              <div class="terminal-line"><span class="line-num">3</span><span class="line-content"><span class="syn-key">nama</span>
+                  <span class="syn-op">:</span> <span class="syn-str">"Asep Ropi Abdul Azis"</span></span></div>
+              <div class="terminal-line"><span class="line-num">4</span><span class="line-content"><span
+                    class="syn-key">peran</span> <span class="syn-op">:</span> <span class="syn-str">"Web · Otomasi ·
+                    Garmen"</span></span></div>
+              <div class="terminal-line"><span class="line-num">5</span><span class="line-content"><span
+                    class="syn-key">lokasi</span> <span class="syn-op">:</span> <span class="syn-str">"Indonesia"</span></span>
+              </div>
+              <div class="terminal-line"><span class="line-num">6</span><span class="line-content"></span></div>
+              <div class="terminal-line"><span class="line-num">7</span><span class="line-content"><span
+                    class="syn-key">stack</span><span class="syn-op">:</span></span></div>
+              <div class="terminal-line"><span class="line-num">8</span><span class="line-content"> <span class="syn-op">-</span>
+                  <span class="syn-str">"HTML/CSS/JS"</span></span></div>
+              <div class="terminal-line"><span class="line-num">9</span><span class="line-content"> <span class="syn-op">-</span>
+                  <span class="syn-str">"Python"</span></span></div>
+              <div class="terminal-line"><span class="line-num">10</span><span class="line-content"> <span class="syn-op">-</span>
+                  <span class="syn-str">"Shell / Linux"</span></span></div>
+              <div class="terminal-line"><span class="line-num">11</span><span class="line-content"> <span class="syn-op">-</span>
+                  <span class="syn-str">"Seamly2D · CLO 3D"</span></span></div>
+              <div class="terminal-line"><span class="line-num">12</span><span class="line-content"></span></div>
+              <div class="terminal-line"><span class="line-num">13</span><span class="line-content"><span
+                    class="syn-key">fokus</span> <span class="syn-op">:</span> <span class="syn-str">"Solusi praktis &
+                    terukur"</span></span></div>
+              <div class="terminal-line terminal-line--active"><span class="line-num">14</span><span class="line-content"><span
+                    class="terminal-cursor">▋</span></span></div>
+            </div>
+          </div>
+          </aside>
       </div>
     </section>
 
     <!-- KEAHLIAN -->
     <section id="keahlian" class="container section-block">
       <div class="section-head reveal">
-        <span class="section-kicker mono">01 — KEAHLIAN</span>
-        <h2 class="section-title">Bidang utama yang saya tekuni</h2>
+        <span class="section-kicker">// 01 — keahlian</span>
+        <h2 class="section-title">Bidang utama</h2>
+        <p class="section-sub">Tiga pilar yang saya tekuni setiap hari — dari kode sampai kain.</p>
       </div>
-<div class="skill-grid">
-  <article class="skill-item reveal">
-    <span class="skill-num mono">01</span>
-    <h3>Web &amp; Otomasi</h3>
-    <p>Antarmuka responsif, otomasi lembar kerja &amp; alur data, serta utilitas CLI untuk mempercepat pekerjaan
-      berulang di desktop maupun mobile.</p>
-    <ul class="skill-tags mono">
-      <li>HTML/CSS/JS</li>
-      <li>Python</li>
-      <li>Shell</li>
-      <li>Linux</li>
-    </ul>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-icon" aria-hidden="true">⚡</span>
+            <span class="skill-num">01</span>
+          </div>
+          <h3>Web &amp; Otomasi</h3>
+          <p>Antarmuka responsif, otomasi alur data, dan utilitas CLI untuk mempercepat pekerjaan berulang.</p>
+          <ul class="skill-tags">
+            <li>HTML/CSS/JS</li>
+            <li>Python</li>
+            <li>Shell</li>
+            <li>Linux</li>
+          </ul>
         </article>
-<article class="skill-item reveal">
-  <span class="skill-num mono">02</span>
+<article class="skill-card reveal">
+  <div class="skill-card-head">
+    <span class="skill-icon" aria-hidden="true">✂</span>
+    <span class="skill-num">02</span>
+  </div>
   <h3>Pola &amp; Produksi</h3>
   <p>Pola manual &amp; digital, konstruksi jahitan, finishing, dan kendali mutu sesuai standar produksi.</p>
-  <ul class="skill-tags mono">
-    <li>Seamly2D</li>
-    <li>CLO 3D</li>
-    <li>CorelDRAW</li>
-  </ul>
+          <ul class="skill-tags">
+            <li>Seamly2D</li>
+            <li>CLO 3D</li>
+            <li>CorelDRAW</li>
+          </ul>
         </article>
-<article class="skill-item reveal">
-  <span class="skill-num mono">03</span>
+<article class="skill-card reveal">
+  <div class="skill-card-head">
+    <span class="skill-icon" aria-hidden="true">📄</span>
+    <span class="skill-num">03</span>
+  </div>
   <h3>Dokumentasi</h3>
-  <p>SOP, panduan langkah demi langkah, dan knowledge base yang mudah diteruskan ke tim maupun kolaborator.</p>
-  <ul class="skill-tags mono">
-    <li>SOP</li>
-    <li>Tutorial</li>
-    <li>Knowledge Base</li>
-  </ul>
+          <p>SOP, panduan langkah demi langkah, dan knowledge base yang mudah diteruskan ke tim.</p>
+          <ul class="skill-tags">
+            <li>SOP</li>
+            <li>Tutorial</li>
+            <li>Knowledge Base</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -179,33 +215,38 @@
     <!-- TIMELINE VERTIKAL -->
     <section id="perjalanan" class="container section-block">
       <div class="section-head reveal">
-        <span class="section-kicker mono">02 — PERJALANAN</span>
-        <h2 class="section-title">Fase pertumbuhan &amp; pembelajaran</h2>
-        <p class="section-sub">Dari titik nol hingga arah ke depan — fase naratif bagaimana saya bertumbuh, bukan sekadar
-          tahun.</p>
+        <span class="section-kicker">// 02 — perjalanan</span>
+        <h2 class="section-title">Fase pertumbuhan</h2>
+        <p class="section-sub">Dari titik nol hingga arah ke depan — narasi bagaimana saya bertumbuh.</p>
       </div>
 
-      <div class="log">
-        <article class="log-item reveal">
-          <span class="log-time mono">FASE 01</span>
-          <div class="log-body">
+      <div class="vtimeline">
+        <article class="vtimeline-item reveal">
+          <div class="vtimeline-marker">
+            <span class="vtimeline-dot" aria-hidden="true"></span>
+            <span class="vtimeline-label">FASE 01</span>
+          </div>
+          <div class="vtimeline-body">
             <h3>Awal Mula</h3>
-            <p>Ketertarikan pada komputer &amp; teknologi. Rasa ingin tahu sederhana — membongkar, mencoba, dan belajar
-              mandiri hingga terbiasa memecahkan masalah teknis secara autodidak.</p>
-            <ul class="skill-tags mono">
+            <p>Ketertarikan pada komputer &amp; teknologi. Belajar mandiri, membongkar, dan memecahkan masalah teknis secara
+              autodidak.</p>
+            <ul class="skill-tags">
               <li>Belajar Mandiri</li>
               <li>Problem Solving</li>
             </ul>
           </div>
         </article>
 
-        <article class="log-item reveal">
-          <span class="log-time mono">FASE 02</span>
-          <div class="log-body">
+        <article class="vtimeline-item reveal">
+          <div class="vtimeline-marker">
+            <span class="vtimeline-dot" aria-hidden="true"></span>
+            <span class="vtimeline-label">FASE 02</span>
+          </div>
+          <div class="vtimeline-body">
             <h3>Fondasi</h3>
-            <p>Membangun fondasi HTML, CSS, JavaScript, Python, dan shell untuk membuat utilitas kecil yang mempercepat
-              pekerjaan harian.</p>
-            <ul class="skill-tags mono">
+            <p>Membangun fondasi HTML, CSS, JavaScript, Python, dan shell untuk membuat utilitas kecil yang mempercepat pekerjaan
+              harian.</p>
+            <ul class="skill-tags">
               <li>HTML/CSS/JS</li>
               <li>Python</li>
               <li>Shell</li>
@@ -213,12 +254,15 @@
           </div>
         </article>
 
-        <article class="log-item reveal">
-          <span class="log-time mono">FASE 03</span>
-          <div class="log-body">
+        <article class="vtimeline-item reveal">
+          <div class="vtimeline-marker">
+            <span class="vtimeline-dot" aria-hidden="true"></span>
+            <span class="vtimeline-label">FASE 03</span>
+          </div>
+          <div class="vtimeline-body">
             <h3>Eksplorasi</h3>
             <p>Mendalami pola manual &amp; digital, konstruksi jahitan, hingga alur finishing dan kendali mutu produksi.</p>
-            <ul class="skill-tags mono">
+            <ul class="skill-tags">
               <li>Seamly2D</li>
               <li>CorelDRAW</li>
               <li>CLO 3D</li>
@@ -226,12 +270,15 @@
           </div>
         </article>
 
-        <article class="log-item reveal">
-          <span class="log-time mono">FASE 04</span>
-          <div class="log-body">
+        <article class="vtimeline-item reveal">
+          <div class="vtimeline-marker">
+            <span class="vtimeline-dot" aria-hidden="true"></span>
+            <span class="vtimeline-label">FASE 04</span>
+          </div>
+          <div class="vtimeline-body">
             <h3>Berkarya</h3>
             <p>Menggabungkan web/otomasi dan garmen menjadi solusi praktis: LocalDock, Silsilahku, dan utilitas CLI.</p>
-            <ul class="skill-tags mono">
+            <ul class="skill-tags">
               <li>LocalDock</li>
               <li>Silsilahku</li>
               <li>CLI Utils</li>
@@ -239,297 +286,394 @@
           </div>
         </article>
 
-        <article class="log-item reveal">
-          <span class="log-time mono">FASE 05</span>
-          <div class="log-body">
+        <article class="vtimeline-item reveal">
+          <div class="vtimeline-marker">
+            <span class="vtimeline-dot" aria-hidden="true"></span>
+            <span class="vtimeline-label">FASE 05</span>
+          </div>
+          <div class="vtimeline-body">
             <h3>Dokumentasi</h3>
-            <p>Menulis pelajaran, eksperimen, dan solusi teknis agar mudah dipelajari kembali dan bermanfaat bagi orang lain.
-            </p>
-            <ul class="skill-tags mono">
+            <p>Menulis pelajaran, eksperimen, dan solusi teknis agar mudah dipelajari kembali dan bermanfaat bagi orang lain.</p>
+            <ul class="skill-tags">
               <li>Blog</li>
               <li>Tutorial</li>
             </ul>
           </div>
         </article>
 
-        <article class="log-item reveal">
-          <span class="log-time mono">FASE 06</span>
-          <div class="log-body">
+        <article class="vtimeline-item reveal">
+          <div class="vtimeline-marker">
+            <span class="vtimeline-dot" aria-hidden="true"></span>
+            <span class="vtimeline-label">FASE 06</span>
+          </div>
+          <div class="vtimeline-body">
             <h3>Ke Depan</h3>
-            <p>Membuka arah baru: kolaborasi, sistem terstruktur, dan integrasi web + otomasi + garmen digital yang terpadu.</p>
-            <ul class="skill-tags mono">
+            <p>Kolaborasi, sistem terstruktur, dan integrasi web + otomasi + garmen digital yang terpadu.</p>
+            <ul class="skill-tags">
               <li>Kolaborasi</li>
               <li>Sistem Terpadu</li>
             </ul>
           </div>
         </article>
-        </div>
+      </div>
     </section>
 
-    <!-- PROYEK — CARD GRID -->
+    <!-- PROYEK -->
     <section id="proyek" class="container section-block">
       <div class="section-head section-head--row reveal">
         <div>
-          <span class="section-kicker mono">03 — KARYA</span>
-          <h2 class="section-title">Proyek &amp; karya terpilih</h2>
+          <span class="section-kicker">// 03 — proyek</span>
+          <h2 class="section-title">Karya terpilih</h2>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
-          <button type="button" class="filter-btn is-active" data-filter="all">Semua</button>
-          <button type="button" class="filter-btn" data-filter="web">Web &amp; Otomasi</button>
-          <button type="button" class="filter-btn" data-filter="garment">Garment</button>
-          <button type="button" class="filter-btn" data-filter="dokumentasi">Dokumentasi</button>
+          <button type="button" class="filter-btn is-active" data-filter="all">semua</button>
+          <button type="button" class="filter-btn" data-filter="web">web</button>
+          <button type="button" class="filter-btn" data-filter="garment">garment</button>
+          <button type="button" class="filter-btn" data-filter="dokumentasi">dokumentasi</button>
         </div>
       </div>
 
       <div class="project-grid">
         <article class="project-card reveal" data-category="web">
-          <div class="project-card-top">
-            <span class="project-mark mono" aria-hidden="true">LD</span>
-            <span class="project-cat mono">WEB · OTOMASI</span>
+          <div class="project-card-head">
+            <span class="project-id">#001</span>
+            <span class="project-cat">web · otomasi</span>
           </div>
           <h3>LocalDock</h3>
-          <p>Orkestrator lingkungan pengembangan lokal modular di Windows dengan pencadangan DB otomatis, perbaikan cepat, dan
-            multi-port tanpa pop-up.</p>
-          <ul class="skill-tags mono">
+          <p>Orkestrator lingkungan pengembangan lokal modular di Windows — backup DB otomatis, perbaikan cepat, multi-port tanpa
+            pop-up.</p>
+          <ul class="skill-tags">
             <li>Windows</li>
             <li>MySQL</li>
             <li>Apache</li>
           </ul>
-          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="project-card-link">
-            Lihat di GitHub <span aria-hidden="true">↗</span>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="project-link">
+            <span class="link-arrow">→</span> lihat di github
           </a>
         </article>
 
         <article class="project-card reveal" data-category="web">
-          <div class="project-card-top">
-            <span class="project-mark mono" aria-hidden="true">SL</span>
-            <span class="project-cat mono">WEB · ANDROID</span>
+          <div class="project-card-head">
+            <span class="project-id">#002</span>
+            <span class="project-cat">web · android</span>
           </div>
           <h3>Silsilahku</h3>
-          <p>Aplikasi manajemen keluarga dan pencatatan kemitraan berbasis web &amp; Android dengan tampilan bersih dan responsif.
+          <p>Aplikasi manajemen keluarga &amp; pencatatan kemitraan berbasis web dan Android dengan tampilan bersih dan responsif.
           </p>
-          <ul class="skill-tags mono">
+          <ul class="skill-tags">
             <li>Web</li>
             <li>Android</li>
             <li>UI</li>
           </ul>
-          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="project-card-link">
-            Lihat di GitHub <span aria-hidden="true">↗</span>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="project-link">
+            <span class="link-arrow">→</span> lihat di github
           </a>
         </article>
 
         <article class="project-card reveal" data-category="web">
-          <div class="project-card-top">
-            <span class="project-mark mono" aria-hidden="true">CLI</span>
-            <span class="project-cat mono">AUTOMATION</span>
+          <div class="project-card-head">
+            <span class="project-id">#003</span>
+            <span class="project-cat">automation</span>
           </div>
           <h3>Utilitas CLI</h3>
           <p>Skrip otomasi, pelacakan data produksi, dan kustomisasi terminal untuk mempercepat pekerjaan harian.</p>
-          <ul class="skill-tags mono">
+          <ul class="skill-tags">
             <li>Python</li>
             <li>Zsh</li>
             <li>Termux</li>
           </ul>
-          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="project-card-link">
-            Lihat di GitHub <span aria-hidden="true">↗</span>
+          <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="project-link">
+            <span class="link-arrow">→</span> lihat di github
           </a>
         </article>
 
         <article class="project-card reveal" data-category="garment">
-          <div class="project-card-top">
-            <span class="project-mark mono" aria-hidden="true">PT</span>
-            <span class="project-cat mono">GARMENT</span>
+          <div class="project-card-head">
+            <span class="project-id">#004</span>
+            <span class="project-cat">garment</span>
           </div>
           <h3>Pola Garmen 2D/3D</h3>
-          <p>Pembuatan &amp; penyesuaian pola manual maupun digital, pembongkaran ukuran sampel, serta penyelarasan jahitan.</p>
-          <ul class="skill-tags mono">
+          <p>Pembuatan &amp; penyesuaian pola manual maupun digital, pembongkaran ukuran sampel, penyelarasan jahitan.</p>
+          <ul class="skill-tags">
             <li>Seamly2D</li>
             <li>CorelDRAW</li>
             <li>CLO 3D</li>
           </ul>
-          <a href="#kontak" class="project-card-link">Diskusi proyek <span aria-hidden="true">→</span></a>
+          <a href="#kontak" class="project-link">
+            <span class="link-arrow">→</span> diskusi proyek
+          </a>
         </article>
 
         <article class="project-card reveal" data-category="garment">
-          <div class="project-card-top">
-            <span class="project-mark mono" aria-hidden="true">QC</span>
-            <span class="project-cat mono">GARMENT</span>
+          <div class="project-card-head">
+            <span class="project-id">#005</span>
+            <span class="project-cat">garment</span>
           </div>
           <h3>Finishing &amp; QC</h3>
-          <p>Pengelolaan alur akhir garmen: pemeriksaan kualitas, perapihan, pengemasan, dan rekap per ukuran.</p>
-          <ul class="skill-tags mono">
+          <p>Pengelolaan alur akhir garmen: pemeriksaan kualitas, perapihan, pengemasan, rekap per ukuran.</p>
+          <ul class="skill-tags">
             <li>QC</li>
             <li>Alur Produksi</li>
             <li>Rekap</li>
           </ul>
-          <a href="#kontak" class="project-card-link">Tanyakan detail <span aria-hidden="true">→</span></a>
+          <a href="#kontak" class="project-link">
+            <span class="link-arrow">→</span> tanyakan detail
+          </a>
         </article>
 
         <article class="project-card reveal" data-category="dokumentasi">
-          <div class="project-card-top">
-            <span class="project-mark mono" aria-hidden="true">📘</span>
-            <span class="project-cat mono">DOKUMENTASI</span>
+          <div class="project-card-head">
+            <span class="project-id">#006</span>
+            <span class="project-cat">dokumentasi</span>
           </div>
           <h3>Panduan Teknis</h3>
           <p>Tutorial langkah demi langkah seputar lingkungan kerja, Linux/Termux, dan catatan sistem praktis.</p>
-          <ul class="skill-tags mono">
+          <ul class="skill-tags">
             <li>Linux</li>
             <li>Termux</li>
             <li>Tutorial</li>
           </ul>
-          <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="project-card-link">
-            Baca panduan <span aria-hidden="true">↗</span>
+          <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer" class="project-link">
+            <span class="link-arrow">→</span> baca panduan
           </a>
         </article>
       </div>
     </section>
 
-    <!-- PENDEKATAN -->
+    <!-- CARA SAYA BEKERJA -->
     <section id="dokumentasi" class="container section-block">
       <div class="section-head reveal">
-        <span class="section-kicker mono">04 — PENDEKATAN</span>
-        <h2 class="section-title">Cara saya bekerja</h2>
+        <span class="section-kicker">// 04 — cara saya bekerja</span>
+        <h2 class="section-title">Nilai &amp; metode kerja</h2>
+        <p class="section-sub">
+          Bukan sekadar soal teknis — ini tentang <em>mengapa</em> dan <em>bagaimana</em> saya mengerjakan setiap hal.
+        </p>
       </div>
-      <div class="approach-grid">
-        <article class="approach-item reveal">
-          <span class="approach-num mono">01</span>
-          <h3>Solusi praktis</h3>
-          <p>Setiap proyek diarahkan untuk menyelesaikan masalah nyata — merapikan alur data, menyederhanakan lingkungan
-            kerja, atau memastikan hasil produksi sesuai standar.</p>
-        </article>
-        <article class="approach-item reveal">
-          <span class="approach-num mono">02</span>
-          <h3>Terstruktur</h3>
-          <p>Proses kerja dan pembelajaran didokumentasikan runtut agar mudah ditinjau ulang, dikembangkan, atau diserahkan ke
-            tim.</p>
-        </article>
-        </div>
-        </section>
+<!-- Nilai Inti / Prinsip -->
+<div class="principles">
+  <article class="principle-card reveal">
+    <span class="principle-num">01</span>
+    <div class="principle-icon" aria-hidden="true">☪</div>
+    <h3>Berkarya sambil beribadah</h3>
+    <p>
+      Setiap pekerjaan diniatkan sebagai ibadah — <em>lillah, fillah, billah</em>.
+      Bekerja maksimal tanpa meninggalkan keluarga, karena rezeki terbaik
+      adalah yang membawa berkah dan mendekatkan pada-Nya.
+    </p>
+    <span class="principle-tag">lillah · fillah · billah</span>
+  </article>
 
-    <!-- TIMELINE HORIZONTAL -->
-    <section id="karir" class="container section-block">
-      <div class="section-head reveal">
-        <span class="section-kicker mono">05 — KARIR</span>
-        <h2 class="section-title">Rekam jejak tahun ke tahun</h2>
-        <p class="section-sub">Kronologis pencapaian dan tonggak penting — geser untuk menelusuri perjalanan.</p>
+  <article class="principle-card reveal">
+    <span class="principle-num">02</span>
+    <div class="principle-icon" aria-hidden="true">◆</div>
+    <h3>Jujur &amp; bertanggung jawab</h3>
+    <p>
+      Apa yang dikerjakan, itulah yang disampaikan. Tidak ada yang ditutupi,
+      tidak ada yang dibesar-besarkan. Setiap hasil punya tanggung jawab
+      yang melekat pada yang mengerjakannya.
+    </p>
+    <span class="principle-tag">integritas · amanah</span>
+  </article>
+
+  <article class="principle-card reveal">
+    <span class="principle-num">03</span>
+    <div class="principle-icon" aria-hidden="true">◇</div>
+    <h3>Ramah &amp; maksimalkan pelayanan</h3>
+    <p>
+      Teknis boleh rumit, tapi cara berkomunikasi harus sederhana dan hangat.
+      Setiap kolaborasi diupayakan memberi kualitas terbaik — bukan hanya
+      hasil, tapi juga proses dan pelayanannya.
+    </p>
+    <span class="principle-tag">ramah · pelayanan · kualitas</span>
+        </article>
+<article class="principle-card reveal">
+  <span class="principle-num">04</span>
+  <div class="principle-icon" aria-hidden="true">✦</div>
+  <h3>Tekad &amp; tak henti belajar</h3>
+  <p>
+    Tekad kuat, kemauan untuk mencoba, dan rasa ingin tahu yang tak berhenti.
+    Setiap kegagalan adalah pelajaran; setiap keberhasilan adalah pijakan
+    untuk belajar lebih dalam lagi.
+  </p>
+  <span class="principle-tag">tekad · kemauan · pembelajar</span>
+        </article>
       </div>
-<div class="htimeline-shell">
-  <div class="htimeline-bar">
-    <span class="htimeline-label mono">TIMELINE</span>
-    <div class="htimeline-controls">
-            <button type="button" class="htimeline-btn" id="htl-prev" aria-label="Geser ke kiri">←</button>
-            <button type="button" class="htimeline-btn" id="htl-next" aria-label="Geser ke kanan">→</button>
-            </div>
-            </div>
+<!-- Siklus Kerja -->
+<div class="workflow-head reveal">
+  <span class="section-kicker">// siklus kerja</span>
+  <h3 class="workflow-title">Dari ide menjadi karya</h3>
+  <p class="workflow-sub">Lima tahap yang selalu berulang — tidak linear, tapi spiral yang terus naik.</p>
+</div>
 
-        <div class="htimeline-wrapper">
-          <div class="htimeline" id="htimeline" tabindex="0" aria-label="Timeline karir horizontal">
-            <article class="htimeline-item">
-              <div class="htimeline-year mono">2021</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Awal Belajar Mandiri</h3>
-                <p>Mengenal dasar komputer &amp; internet, mulai belajar HTML/CSS dari tutorial gratis.</p>
-                <ul class="skill-tags mono">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                </ul>
-                </div>
-                </article>
-            <article class="htimeline-item">
-              <div class="htimeline-year mono">2022</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Masuk Dunia Otomasi</h3>
-                <p>Menulis skrip Python &amp; shell untuk pekerjaan harian; mengenal Linux &amp; Termux.</p>
-                <ul class="skill-tags mono">
-                  <li>Python</li>
-                  <li>Linux</li>
-                </ul>
-                </div>
-                </article>
-            <article class="htimeline-item">
-              <div class="htimeline-year mono">2023</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Terjun ke Garmen</h3>
-                <p>Belajar pola manual &amp; digital, konstruksi jahitan, alur finishing dan QC.</p>
-                <ul class="skill-tags mono">
-                  <li>Seamly2D</li>
-                  <li>QC</li>
-                </ul>
-                </div>
-                </article>
-            <article class="htimeline-item">
-              <div class="htimeline-year mono">2024</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Proyek Nyata</h3>
-                <p>Merilis LocalDock, Silsilahku, dan utilitas CLI.</p>
-                <ul class="skill-tags mono">
-                  <li>LocalDock</li>
-                  <li>Silsilahku</li>
-                </ul>
-                </div>
-                </article>
-            <article class="htimeline-item">
-              <div class="htimeline-year mono">2025</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Dokumentasi Publik</h3>
-                <p>Menulis blog teknis dan mulai membangun portofolio di GitHub Pages.</p>
-                <ul class="skill-tags mono">
-                  <li>Blog</li>
-                  <li>GitHub Pages</li>
-                </ul>
-                </div>
-                </article>
-            <article class="htimeline-item">
-              <div class="htimeline-year mono">2026</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Arah Kolaborasi</h3>
-                <p>Membuka kolaborasi proyek dan sistem terpadu.</p>
-                <ul class="skill-tags mono">
-                  <li>Kolaborasi</li>
-                  <li>Sistem</li>
-                </ul>
-                </div>
-                </article>
-            <article class="htimeline-item htimeline-future">
-              <div class="htimeline-year mono">KE DEPAN</div>
-              <div class="htimeline-dot" aria-hidden="true"></div>
-              <div class="htimeline-card">
-                <h3>Terus Bertumbuh</h3>
-                <p>Target: integrasi web + otomasi + manufaktur digital yang berdampak.</p>
-                <ul class="skill-tags mono">
-                  <li>Visi</li>
-                  <li>Dampak</li>
-                </ul>
-                </div>
-                </article>
-          </div>
-          <div class="htimeline-progress" aria-hidden="true">
-            <span class="htimeline-progress-bar" id="htl-progress"></span>
-          </div>
-        </div>
-        <p class="htimeline-hint mono">TARIK, KLIK PANAH, ATAU GUNAKAN TOMBOL ← → UNTUK MENELUSURI</p>
-        </div>
+<ol class="workflow">
+  <li class="workflow-step reveal">
+    <span class="workflow-num">01</span>
+    <h4>Ide</h4>
+    <p>Menangkap masalah nyata, merumuskan tujuan, dan membayangkan hasil akhirnya.</p>
+  </li>
+  <li class="workflow-step reveal">
+    <span class="workflow-num">02</span>
+    <h4>Referensi</h4>
+    <p>Mencari sumber terpercaya, studi kasus, dan praktik terbaik — agar tidak reinvent the wheel.</p>
+  </li>
+  <li class="workflow-step reveal">
+    <span class="workflow-num">03</span>
+    <h4>Praktek</h4>
+    <p>Membangun versi pertama, sekecil apa pun. Lebih baik berjalan daripada sempurna di atas kertas.</p>
+  </li>
+  <li class="workflow-step reveal">
+    <span class="workflow-num">04</span>
+    <h4>Modifikasi</h4>
+    <p>Menyempurnakan berdasarkan umpan balik, kebutuhan nyata, dan detail yang terlewat.</p>
+  </li>
+  <li class="workflow-step reveal">
+    <span class="workflow-num">05</span>
+    <h4>Evaluasi</h4>
+    <p>Menilai hasil, mendokumentasikan pelajaran, dan memulai siklus berikutnya lebih baik.</p>
+  </li>
+</ol>
+
+<blockquote class="workflow-quote reveal">
+  <p>
+    "Kerjakan semaksimal mungkin — bukan karena ingin dipuji,
+    tapi karena setiap detail yang dikerjakan dengan sungguh-sungguh
+    adalah bentuk tanggung jawab pada Sang Pemberi Rezeki."
+  </p>
+</blockquote>
     </section>
   </main>
+
+  <!-- TIMELINE HORIZONTAL — di paling bawah, sebelum footer -->
+  <section id="karir" class="container section-block">
+    <div class="section-head reveal">
+      <span class="section-kicker">// 05 — karir</span>
+      <h2 class="section-title">Rekam jejak tahun ke tahun</h2>
+      <p class="section-sub">Kronologis pencapaian — geser untuk menelusuri.</p>
+      </div>
+<div class="htimeline">
+  <div class="htimeline-bar">
+        <span class="htimeline-label">timeline.log</span>
+        <div class="htimeline-controls">
+          <button type="button" class="htimeline-btn" id="htl-prev" aria-label="Geser ke kiri">←</button>
+          <button type="button" class="htimeline-btn" id="htl-next" aria-label="Geser ke kanan">→</button>
+        </div>
+        </div>
+
+      <div class="htimeline-track" id="htimeline" tabindex="0" aria-label="Timeline karir horizontal">
+        <article class="htimeline-item">
+          <div class="htimeline-year">2021</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Awal Belajar</h3>
+            <p>Dasar komputer &amp; internet, HTML/CSS dari tutorial gratis.</p>
+            <ul class="skill-tags">
+              <li>HTML</li>
+              <li>CSS</li>
+            </ul>
+            </div>
+            </article>
+
+        <article class="htimeline-item">
+          <div class="htimeline-year">2022</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Masuk Otomasi</h3>
+            <p>Skrip Python &amp; shell untuk pekerjaan harian; Linux &amp; Termux.</p>
+            <ul class="skill-tags">
+              <li>Python</li>
+              <li>Linux</li>
+            </ul>
+            </div>
+            </article>
+
+        <article class="htimeline-item">
+          <div class="htimeline-year">2023</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Terjun ke Garmen</h3>
+            <p>Pola manual &amp; digital, konstruksi jahitan, finishing dan QC.</p>
+            <ul class="skill-tags">
+              <li>Seamly2D</li>
+              <li>QC</li>
+            </ul>
+            </div>
+            </article>
+
+        <article class="htimeline-item">
+          <div class="htimeline-year">2024</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Proyek Nyata</h3>
+            <p>Merilis LocalDock, Silsilahku, dan utilitas CLI.</p>
+            <ul class="skill-tags">
+              <li>LocalDock</li>
+              <li>Silsilahku</li>
+            </ul>
+            </div>
+            </article>
+
+        <article class="htimeline-item">
+          <div class="htimeline-year">2025</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Dokumentasi Publik</h3>
+            <p>Blog teknis dan mulai membangun portofolio di GitHub Pages.</p>
+            <ul class="skill-tags">
+              <li>Blog</li>
+              <li>GitHub</li>
+            </ul>
+            </div>
+            </article>
+
+        <article class="htimeline-item">
+          <div class="htimeline-year">2026</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Arah Kolaborasi</h3>
+            <p>Membuka kolaborasi proyek dan sistem terpadu.</p>
+            <ul class="skill-tags">
+              <li>Kolaborasi</li>
+              <li>Sistem</li>
+            </ul>
+            </div>
+            </article>
+
+        <article class="htimeline-item htimeline-future">
+          <div class="htimeline-year">NEXT</div>
+          <div class="htimeline-dot" aria-hidden="true"></div>
+          <div class="htimeline-card">
+            <h3>Terus Bertumbuh</h3>
+            <p>Integrasi web + otomasi + manufaktur digital yang berdampak.</p>
+            <ul class="skill-tags">
+              <li>Visi</li>
+              <li>Dampak</li>
+            </ul>
+            </div>
+            </article>
+            </div>
+
+      <div class="htimeline-progress" aria-hidden="true">
+        <span class="htimeline-progress-bar" id="htl-progress"></span>
+      </div>
+<p class="htimeline-hint">tarik, klik panah, atau gunakan tombol ← → untuk menelusuri</p>
+</div>
+</section>
 
   <!-- CTA -->
   <section class="container section-block">
     <div class="cta-card reveal">
       <div class="cta-copy">
-        <span class="section-kicker mono">HUBUNGI</span>
+        <span class="section-kicker">// kontak</span>
         <h2>Punya proyek yang ingin diwujudkan?</h2>
         <p>Terbuka untuk diskusi web/otomasi, pola &amp; alur produksi garmen, atau kolaborasi teknis.</p>
       </div>
       <div class="cta-actions">
-        <a href="mailto:hello@example.com" class="btn btn-primary">Kirim Email <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub
-          <span aria-hidden="true">↗</span></a>
+        <a href="mailto:hello@example.com" class="btn btn-primary">
+          <span class="btn-bracket">[</span><span>kirim email</span><span class="btn-bracket">]</span>
+        </a>
+        <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <span class="btn-bracket">[</span><span>github</span><span class="btn-bracket">]</span>
+        </a>
       </div>
     </div>
   </section>
@@ -537,27 +681,25 @@
   <footer id="kontak" class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="#" class="brand" aria-label="ar.abdulazis — Beranda">
-          <span class="brand-logo-wrap" aria-hidden="true">
-            <img src="/assets/img/logo.svg" alt="" class="brand-logo" width="40" height="40" decoding="async" />
-          </span>
-          <span class="brand-text">abdulazis<span class="brand-dot">.</span></span>
+        <a href="#" class="brand">
+          <span class="brand-prompt">$</span>
+          <span class="brand-text">ar.abdulazis<span class="brand-cursor">_</span></span>
         </a>
         <p>Membangun sistem kerja, aplikasi, dan pola garmen yang terukur.</p>
       </div>
-      <nav class="footer-nav mono" aria-label="Footer">
-        <a href="#keahlian">Keahlian</a>
-        <a href="#proyek">Proyek</a>
-        <a href="#dokumentasi">Dokumentasi</a>
-        <a href="#karir">Karir</a>
+<nav class="footer-nav" aria-label="Footer">
+  <a href="#keahlian">keahlian</a>
+  <a href="#proyek">proyek</a>
+  <a href="#dokumentasi">pendekatan</a>
+  <a href="#karir">karir</a>
       </nav>
-      <div class="footer-social mono">
-        <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer">Blog</a>
+<div class="footer-social">
+  <a href="https://github.com/ar-abdulazis" target="_blank" rel="noopener noreferrer">github ↗</a>
+  <a href="https://codeindex-dev.blogspot.com" target="_blank" rel="noopener noreferrer">blog ↗</a>
       </div>
     </div>
-    <div class="container footer-bottom mono">
-      <p>© 2026 ASEP ROPI ABDUL AZIS · DIBANGUN DENGAN TELITI</p>
+    <div class="container footer-bottom">
+      <p>© 2026 asep ropi abdul azis · dibangun dengan teliti</p>
     </div>
   </footer>
 

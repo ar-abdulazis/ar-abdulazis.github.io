@@ -13,7 +13,6 @@
     htmlEl.setAttribute("data-theme", valid);
     if (toggleBtn) {
       toggleBtn.setAttribute("aria-label", valid === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap");
-      toggleBtn.setAttribute("title", valid === "dark" ? "Ubah ke tema terang" : "Ubah ke tema gelap");
     }
   }
 
@@ -42,13 +41,11 @@
     const closeNav = () => {
       navLinks.classList.remove("is-open");
       navToggle.setAttribute("aria-expanded", "false");
-      navToggle.setAttribute("aria-label", "Buka menu");
     };
 
     navToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
     });
 
     navLinks.addEventListener("click", (e) => {
@@ -128,7 +125,7 @@
   }
 
   /* ==========================================================
-     6. REVEAL FALLBACK + LOG ACTIVE
+     6. REVEAL FALLBACK
      ========================================================== */
   const supportsScrollTimeline = CSS.supports("animation-timeline: view()");
 
@@ -149,116 +146,8 @@
     }
   }
 
-  const logItems = document.querySelectorAll(".log-item");
-  if (logItems.length && "IntersectionObserver" in window) {
-    const logObs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible", "is-active");
-        }
-      });
-    }, { threshold: 0.4, rootMargin: "0px 0px -20% 0px" });
-    logItems.forEach((el) => logObs.observe(el));
-  }
-
   /* ==========================================================
-     7. LATAR ANGKASA — BINTANG + GALAKSI + ASTEROID + KOMET
-     ========================================================== */
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isMobile = window.matchMedia("(max-width: 720px)").matches;
-
-  // 7a. Bintang dengan parallax
-  const starfield = document.getElementById("starfield");
-  const stars = [];
-
-  if (starfield && !reducedMotion) {
-    const count = isMobile ? 50 : 110;
-    const frag = document.createDocumentFragment();
-
-    for (let i = 0; i < count; i++) {
-      const s = document.createElement("span");
-      s.className = "star";
-      s.style.top = (Math.random() * 100).toFixed(2) + "%";
-      s.style.left = (Math.random() * 100).toFixed(2) + "%";
-      const size = (Math.random() * 2 + 1).toFixed(1);
-      s.style.width = size + "px";
-      s.style.height = size + "px";
-      s.style.animationDelay = (-Math.random() * 4).toFixed(2) + "s";
-      s.style.animationDuration = (3 + Math.random() * 4).toFixed(2) + "s";
-      s.dataset.depth = (0.15 + Math.random() * 0.6).toFixed(2);
-      frag.appendChild(s);
-      stars.push(s);
-    }
-    starfield.appendChild(frag);
-  }
-
-  // 7b. Galaksi spiral
-  const galaxies = document.getElementById("galaxies");
-  if (galaxies && !reducedMotion) {
-    for (let i = 0; i < 2; i++) {
-      const g = document.createElement("div");
-      g.className = "galaxy galaxy-" + (i + 1);
-      galaxies.appendChild(g);
-    }
-  }
-
-  // 7c. Asteroid melayang
-  const asteroids = document.getElementById("asteroids");
-  if (asteroids && !reducedMotion) {
-    const count = isMobile ? 6 : 12;
-    for (let i = 0; i < count; i++) {
-      const a = document.createElement("span");
-      a.className = "asteroid";
-      a.style.top = (Math.random() * 100).toFixed(2) + "%";
-      a.style.left = (Math.random() * 100).toFixed(2) + "%";
-      const size = (4 + Math.random() * 8).toFixed(1);
-      a.style.width = size + "px";
-      a.style.height = size + "px";
-      const dx = (Math.random() - 0.5) * 300;
-      const dy = (Math.random() - 0.5) * 300;
-      a.style.setProperty("--dx", dx.toFixed(0) + "px");
-      a.style.setProperty("--dy", dy.toFixed(0) + "px");
-      a.style.animationDuration = (30 + Math.random() * 50).toFixed(1) + "s";
-      a.style.animationDelay = (-Math.random() * 30).toFixed(1) + "s";
-      asteroids.appendChild(a);
-    }
-  }
-
-  // 7d. Komet jatuh
-  const comets = document.getElementById("comets");
-  if (comets && !reducedMotion) {
-    const count = isMobile ? 2 : 4;
-    for (let i = 0; i < count; i++) {
-      const c = document.createElement("span");
-      c.className = "comet";
-      c.style.top = (Math.random() * 40).toFixed(2) + "%";
-      c.style.left = (Math.random() * 30).toFixed(2) + "%";
-      c.style.animationDuration = (8 + Math.random() * 8).toFixed(1) + "s";
-      c.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
-      comets.appendChild(c);
-    }
-  }
-
-  // 7e. Parallax scroll untuk bintang
-  if (stars.length && !reducedMotion) {
-    let ticking = false;
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const y = window.scrollY;
-          for (let i = 0; i < stars.length; i++) {
-            const depth = parseFloat(stars[i].dataset.depth) || 0.3;
-            stars[i].style.transform = `translateY(${y * depth * 0.3}px)`;
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
-
-  /* ==========================================================
-     8. HORIZONTAL TIMELINE
+     7. HORIZONTAL TIMELINE
      ========================================================== */
   const htl = document.getElementById("htimeline");
   const htlPrev = document.getElementById("htl-prev");
@@ -268,7 +157,7 @@
   if (htl) {
     const scrollStep = () => {
       const item = htl.querySelector(".htimeline-item");
-      if (!item) return 280;
+      if (!item) return 250;
       return item.getBoundingClientRect().width;
     };
 
@@ -315,142 +204,338 @@
   }
 
   /* ==========================================================
-     9. LUBANG HITAM — Canvas 2D (FOKUS LOGO, REDUP)
+     8. BACKGROUND FX — Binary Reveal + ASCII Shimmer + Pixel Dissolve
      ========================================================== */
-  const canvas = document.getElementById("blackhole-canvas");
+  const canvas = document.getElementById("fx-canvas");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (canvas && !reducedMotion) {
     const ctx = canvas.getContext("2d");
     if (ctx) {
-      let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let particles = [];
-      const mouse = { x: null, y: null };
+      let width = 0, height = 0, dpr = 1;
+      let stars = [];
+      let asciiChars = [];
+      let pixels = [];
       let animId = null;
-      let blackHole = { x: 0, y: 0, radius: 0 };
+      let lastTime = 0;
 
-      const PARTICLE_COUNT_BASE = 80;
+      const FPS = 45;
+      const FRAME_INTERVAL = 1000 / FPS;
+
+      const BINARY_CHARS = ["0", "1"];
+      const ASCII_CHARS = "!@#$%^&*()_+-=[]{}|;:,.<>?/~`".split("");
+
+      function getStyle(name, fallback) {
+        const styles = getComputedStyle(document.documentElement);
+        return styles.getPropertyValue(name).trim() || fallback;
+      }
+
+      function getColors() {
+        return {
+          color: getStyle("--fx-color", "#3fb950"),
+          bright: getStyle("--fx-bright", "#7ee787"),
+          ascii: getStyle("--fx-ascii", "#58a6ff"),
+          pixel: getStyle("--fx-pixel", "#3fb950"),
+          opacity: parseFloat(getStyle("--fx-opacity", "0.45")) || 0.45,
+          opacityBright: parseFloat(getStyle("--fx-opacity-bright", "0.95")) || 0.95,
+          glow: getStyle("--fx-glow", "rgba(63,185,80,0.7)"),
+        };
+      }
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.parentElement.getBoundingClientRect();
-        width = rect.width;
-        height = rect.height;
+        width = window.innerWidth;
+        height = window.innerHeight;
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        blackHole.x = width > 900 ? width * 0.72 : width * 0.5;
-        blackHole.y = height * 0.5;
-        blackHole.radius = Math.min(width, height) * 0.15;
+        const area = width * height;
+        const isMobile = width < 720;
 
-        // Sinkronkan posisi logo dengan canvas
-        const core = document.querySelector(".hero-blackhole-core");
-        if (core) {
-          core.style.left = blackHole.x + "px";
-          core.style.top = blackHole.y + "px";
+        // Binary Reveal
+        const binaryCount = Math.min(
+          isMobile ? 80 : 140,
+          Math.max(40, Math.floor(area / 14000))
+        );
+        stars = [];
+        for (let i = 0; i < binaryCount; i++) {
+          stars.push(createBinaryStar());
         }
 
-        initParticles();
+        // ASCII Shimmer
+        const asciiCount = Math.min(
+          isMobile ? 50 : 100,
+          Math.max(25, Math.floor(area / 20000))
+        );
+        asciiChars = [];
+        for (let i = 0; i < asciiCount; i++) {
+          asciiChars.push(createAsciiChar());
+        }
+
+        // Pixel Dissolve
+        const pixelCount = Math.min(
+          isMobile ? 100 : 180,
+          Math.max(50, Math.floor(area / 11000))
+        );
+        pixels = [];
+        for (let i = 0; i < pixelCount; i++) {
+          pixels.push(createPixel());
+        }
+        initPixelBase();
       }
 
-      function initParticles() {
-        const count = isMobile
-          ? Math.floor(PARTICLE_COUNT_BASE * 0.6)
-          : PARTICLE_COUNT_BASE;
+      // BINARY REVEAL
+      function createBinaryStar() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          char: BINARY_CHARS[Math.floor(Math.random() * 2)],
+          size: 10 + Math.random() * 6,
+          phase: Math.random(),
+          cycleSpeed: 1.2 + Math.random() * 1.8,
+          isBright: Math.random() < 0.25,
+          scale: 0,
+          opacity: 0,
+          nextCharChange: Math.random() * 4 + 2,
+        };
+      }
 
-        particles = [];
-        for (let i = 0; i < count; i++) {
-          const r = blackHole.radius * (1.3 + Math.random() * 2.5);
-          const angle = Math.random() * Math.PI * 2;
-          const speed = 0.002 + Math.random() * 0.004;
-          particles.push({
-            r,
-            angle,
-            speed,
-            size: 0.6 + Math.random() * 1.4,
-            opacity: 0.3 + Math.random() * 0.6,
-            hue: 15 + Math.random() * 30,
-            baseR: blackHole.radius * (1.3 + (i / count) * 2.5),
-          });
+      function updateBinaryStar(s, dt) {
+        s.phase += s.cycleSpeed * dt;
+        if (s.phase > 1) {
+          s.phase -= 1;
+          s.char = BINARY_CHARS[Math.floor(Math.random() * 2)];
+        }
+
+        const p = s.phase;
+        let baseOpacity, baseScale;
+
+        if (p < 0.25) {
+          const t = p / 0.25;
+          baseOpacity = t;
+          baseScale = 0.3 + t * 0.7;
+        } else if (p < 0.65) {
+          baseOpacity = 1;
+          baseScale = 1;
+        } else {
+          const t = (p - 0.65) / 0.35;
+          baseOpacity = 1 - t;
+          baseScale = 1 - t * 0.5;
+        }
+
+        s.opacity = baseOpacity;
+        s.scale = baseScale;
+
+        s.nextCharChange -= dt;
+        if (s.nextCharChange <= 0) {
+          s.char = BINARY_CHARS[Math.floor(Math.random() * 2)];
+          s.nextCharChange = Math.random() * 4 + 2;
         }
       }
 
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
+      // ASCII SHIMMER
+      function createAsciiChar() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          char: ASCII_CHARS[Math.floor(Math.random() * ASCII_CHARS.length)],
+          size: 12 + Math.random() * 6,
+          waveOffset: Math.random() * Math.PI * 2,
+          charChangeInterval: 0.4 + Math.random() * 1.2,
+          charTimer: Math.random() * 2,
+          baseOpacity: 0.15 + Math.random() * 0.35,
+          shimmerX: Math.random(),
+          shimmerY: Math.random(),
+        };
+      }
 
-        const cx = blackHole.x;
-        const cy = blackHole.y;
-        const coreR = blackHole.radius;
+      function updateAsciiChar(a, dt, time) {
+        a.charTimer -= dt;
+        if (a.charTimer <= 0) {
+          a.char = ASCII_CHARS[Math.floor(Math.random() * ASCII_CHARS.length)];
+          a.charTimer = a.charChangeInterval;
+        }
 
-        // Glow oranye di sekitar horizon
-        const glowGrad = ctx.createRadialGradient(cx, cy, coreR * 0.8, cx, cy, coreR * 3.5);
-        glowGrad.addColorStop(0, "rgba(255, 144, 11, 0.3)");
-        glowGrad.addColorStop(0.4, "rgba(255, 100, 0, 0.1)");
-        glowGrad.addColorStop(1, "rgba(255, 80, 0, 0)");
-        ctx.fillStyle = glowGrad;
-        ctx.fillRect(0, 0, width, height);
+        const wave = Math.sin(
+          time * 1.8 + a.shimmerX * 6 + a.shimmerY * 4 + a.waveOffset
+        );
+        a.opacity = 0.2 + (wave + 1) * 0.4 * a.baseOpacity * 2;
+        a.opacity = Math.max(0.05, Math.min(1, a.opacity));
+      }
 
-        // Partikel cakram aksisi
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.angle += p.speed;
+      // PIXEL DISSOLVE
+      function createPixel() {
+        return {
+          x: Math.floor(Math.random() * (width / 4)) * 4,
+          y: Math.floor(Math.random() * (height / 4)) * 4,
+          size: 2 + Math.random() * 3,
+          phase: Math.random(),
+          cycleSpeed: 0.3 + Math.random() * 0.8,
+          isBright: Math.random() < 0.3,
+          driftX: (Math.random() - 0.5) * 8,
+          driftY: (Math.random() - 0.5) * 8,
+          baseX: 0,
+          baseY: 0,
+          opacity: 0,
+        };
+      }
 
-          if (mouse.x !== null && mouse.y !== null) {
-            const px = cx + Math.cos(p.angle) * p.r;
-            const py = cy + Math.sin(p.angle) * p.r * 0.35;
-            const dx = mouse.x - px;
-            const dy = mouse.y - py;
-            const dist = Math.sqrt(dx*dx + dy*dy);
-            if (dist < 120 && dist > 1) {
-              p.r += (120 - dist) * 0.008;
+      function initPixelBase() {
+        pixels.forEach((p) => {
+          p.baseX = p.x;
+          p.baseY = p.y;
+        });
+      }
+
+      function updatePixel(p, dt, time) {
+        p.phase += p.cycleSpeed * dt;
+        if (p.phase > 1) {
+          p.phase -= 1;
+          p.x = Math.floor(Math.random() * (width / 4)) * 4;
+          p.y = Math.floor(Math.random() * (height / 4)) * 4;
+          p.baseX = p.x;
+          p.baseY = p.y;
+        }
+
+        const phase = p.phase;
+        if (phase < 0.15) {
+          p.opacity = phase / 0.15;
+        } else if (phase < 0.5) {
+          p.opacity = 1;
+        } else {
+          p.opacity = 1 - (phase - 0.5) / 0.5;
+        }
+
+        p.x = p.baseX + Math.sin(time * 0.5 + p.phase * 3) * Math.abs(p.driftX);
+        p.y = p.baseY + Math.cos(time * 0.5 + p.phase * 3) * Math.abs(p.driftY);
+      }
+
+      function draw(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const delta = timestamp - lastTime;
+
+        if (delta >= FRAME_INTERVAL) {
+          const dt = Math.min(delta / 1000, 0.1);
+          lastTime = timestamp;
+          const time = timestamp / 1000;
+
+          ctx.clearRect(0, 0, width, height);
+
+          const colors = getColors();
+
+          // LAYER 1: PIXEL DISSOLVE
+          for (let i = 0; i < pixels.length; i++) {
+            const p = pixels[i];
+            updatePixel(p, dt, time);
+            if (p.opacity < 0.02) continue;
+
+            const finalOpacity = p.opacity * colors.opacity;
+
+            if (p.isBright) {
+              ctx.shadowColor = colors.glow;
+              ctx.shadowBlur = 6;
+              ctx.fillStyle = colors.bright;
+            } else {
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = colors.pixel;
+            }
+
+            ctx.globalAlpha = Math.min(1, finalOpacity);
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = "transparent";
+          ctx.globalAlpha = 1;
+
+          // LAYER 2: ASCII SHIMMER
+          for (let i = 0; i < asciiChars.length; i++) {
+            const a = asciiChars[i];
+            updateAsciiChar(a, dt, time);
+            if (a.opacity < 0.02) continue;
+
+            const finalOpacity = a.opacity * colors.opacity;
+
+            ctx.font = `500 ${a.size}px "JetBrains Mono", monospace`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.shadowColor = colors.glow;
+            ctx.shadowBlur = 4 + a.opacity * 6;
+            ctx.fillStyle = colors.ascii;
+
+            ctx.globalAlpha = Math.min(1, finalOpacity);
+            ctx.fillText(a.char, a.x, a.y);
+          }
+
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = "transparent";
+          ctx.globalAlpha = 1;
+
+          // LAYER 3: BINARY REVEAL
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            updateBinaryStar(s, dt);
+            if (s.opacity < 0.02) continue;
+
+            const finalOpacity = s.opacity * colors.opacity;
+
+            ctx.font = `${s.isBright ? 700 : 500} ${s.size}px "JetBrains Mono", monospace`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            if (s.isBright) {
+              ctx.shadowColor = colors.glow;
+              ctx.shadowBlur = 14 * s.opacity;
+              ctx.fillStyle = colors.bright;
+              ctx.globalAlpha = Math.min(1, finalOpacity * colors.opacityBright * 1.5);
+            } else {
+              ctx.shadowColor = colors.glow;
+              ctx.shadowBlur = 4;
+              ctx.fillStyle = colors.color;
+              ctx.globalAlpha = Math.min(1, finalOpacity);
+            }
+
+            const scale = s.scale;
+            if (scale < 0.95) {
+              ctx.save();
+              ctx.translate(s.x, s.y);
+              ctx.scale(scale, scale);
+              ctx.fillText(s.char, 0, 0);
+              ctx.restore();
+            } else {
+              ctx.fillText(s.char, s.x, s.y);
             }
           }
 
-          p.r += (p.baseR - p.r) * 0.02;
-          if (p.r < coreR * 1.05) p.r = coreR * 1.05;
-
-          const x = cx + Math.cos(p.angle) * p.r;
-          const y = cy + Math.sin(p.angle) * p.r * 0.35;
-
-          const proximity = Math.max(0, 1 - (p.r - coreR) / (coreR * 2.5));
-          const alpha = p.opacity * (0.3 + proximity * 0.7);
-
-          ctx.beginPath();
-          ctx.arc(x, y, p.size * (0.7 + proximity * 0.6), 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(${p.hue}, 100%, ${50 + proximity * 25}%, ${alpha})`;
-          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = "transparent";
+          ctx.globalAlpha = 1;
         }
-
-        // Horizon peristiwa
-        ctx.beginPath();
-        ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-        ctx.fillStyle = "#000";
-        ctx.fill();
-
-        // Foton ring
-        ctx.beginPath();
-        ctx.arc(cx, cy, coreR * 1.02, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 200, 100, 0.6)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
 
         animId = requestAnimationFrame(draw);
       }
 
-      window.addEventListener("mousemove", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
+      // Parallax scroll
+      let scrollTicking = false;
+      window.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(() => {
+            const y = window.scrollY;
+            canvas.style.transform = `translateY(${y * 0.06}px)`;
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
       }, { passive: true });
-
-      window.addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
 
       let rt = null;
       window.addEventListener("resize", () => {
         clearTimeout(rt);
-        rt = setTimeout(resize, 150);
+        rt = setTimeout(resize, 200);
       });
 
       document.addEventListener("visibilitychange", () => {
@@ -458,91 +543,13 @@
           if (animId) cancelAnimationFrame(animId);
           animId = null;
         } else if (!animId) {
-          draw();
+          lastTime = 0;
+          animId = requestAnimationFrame(draw);
         }
       });
 
       resize();
-      draw();
+      animId = requestAnimationFrame(draw);
     }
-  }
-
-  /* ==========================================================
-     10. MODE LUBANG HITAM — mouse diam menarik teks
-     ========================================================== */
-  if (!reducedMotion && !isMobile) {
-    let idleTimer = null;
-    let lastX = 0, lastY = 0;
-    const IDLE_DELAY = 1200;
-    const PULL_RADIUS = 420;
-    const PULL_STRENGTH = 22;
-
-    // Semua elemen yang bisa "tertarik"
-    const pullTargets = Array.from(document.querySelectorAll(
-      ".hero-title, .hero-desc, .hero-cta, .hero-meta, .project-card, .skill-item, .log-item"
-    ));
-
-    function activateBlackHole(x, y) {
-      document.body.classList.add("is-blackhole");
-
-      pullTargets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = x - cx;
-        const dy = y - cy;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < PULL_RADIUS && dist > 1) {
-          const force = (1 - dist / PULL_RADIUS) * PULL_STRENGTH;
-          const tx = (dx / dist) * force;
-          const ty = (dy / dist) * force;
-          // Rotasi ringan mengikuti sudut
-          const rot = (dx / PULL_RADIUS) * 2;
-
-          el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
-          el.style.filter = `blur(${(1 - dist / PULL_RADIUS).toFixed(2)}px)`;
-        } else {
-          el.style.transform = "";
-          el.style.filter = "";
-        }
-      });
-    }
-
-    function deactivateBlackHole() {
-      document.body.classList.remove("is-blackhole");
-      pullTargets.forEach((el) => {
-        el.style.transform = "";
-        el.style.filter = "";
-      });
-    }
-
-    function resetIdle() {
-      clearTimeout(idleTimer);
-      deactivateBlackHole();
-      idleTimer = setTimeout(() => {
-        if (lastX && lastY) activateBlackHole(lastX, lastY);
-      }, IDLE_DELAY);
-    }
-
-    window.addEventListener("mousemove", (e) => {
-      const dx = Math.abs(e.clientX - lastX);
-      const dy = Math.abs(e.clientY - lastY);
-      lastX = e.clientX;
-      lastY = e.clientY;
-
-      // Hanya reset kalau mouse benar-benar bergerak
-      if (dx > 4 || dy > 4) {
-        resetIdle();
-      }
-    }, { passive: true });
-
-    window.addEventListener("mouseleave", () => {
-      clearTimeout(idleTimer);
-      deactivateBlackHole();
-    });
-
-    // Mulai timer idle saat halaman load
-    resetIdle();
   }
 })();
