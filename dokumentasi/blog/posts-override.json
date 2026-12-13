@@ -1,0 +1,12 @@
+{
+  "hidden": [
+    "tag:blogger.com,1999:blog-xxx.post-456"
+  ],
+  "override": {
+    "tag:blogger.com,1999:blog-xxx.post-123": {
+      "category": "garmen",
+      "thumbnail": "https://custom-thumbnail.com/img.jpg",
+      "excerpt": "Deskripsi custom yang lebih menarik..."
+    }
+  }
+}

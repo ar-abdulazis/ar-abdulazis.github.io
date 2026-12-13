@@ -1,0 +1,29 @@
+# ============================================================
+# robots.txt — ar.abdulazis.github.io
+# Terakhir diperbarui: 2026-12-13
+# ============================================================
+
+# Izinkan semua crawler mengakses semua halaman publik
+User-agent: *
+Allow: /
+
+# ============================================================
+# Blokir area yang tidak perlu di-index
+# ============================================================
+
+# File konfigurasi & aset mentah
+Disallow: /assets/
+Disallow: /.github/
+Disallow: /node_modules/
+
+# File yang tidak relevan untuk publik
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Halaman 404 jangan di-index
+Disallow: /404.html
+
+# ============================================================
+# Sitemap
+# ============================================================
+Sitemap: https://ar-abdulazis.github.io/sitemap.xml

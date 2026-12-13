@@ -1,0 +1,33 @@
+name: Update Sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dokumentasi/**"
+      - "index.html"
+  schedule:
+    - cron: "0 2 * * *" # tiap hari jam 09:00 WIB
+  workflow_dispatch:
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate sitemap.xml
+        run: node scripts/generate-sitemap.js
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update sitemap.xml [skip ci]"
+          git push

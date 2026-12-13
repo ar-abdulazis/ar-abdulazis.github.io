@@ -1632,9 +1632,9 @@ button {
     padding: 0.7rem 0.9rem;
     border-bottom: 1px solid var(--border);
   
-    .nav-links a:last-child {
-      border-bottom: none;
-    }
+.nav-links a:last-child {
+    border-bottom: none;
+  }
     .nav-toggle {
       display: grid;
     }
@@ -1678,7 +1678,6 @@ button {
       transform: none;
       margin-top: 0;
       font-size: 0.62rem;
-  
 }
 
 @media (max-width: 540px) {

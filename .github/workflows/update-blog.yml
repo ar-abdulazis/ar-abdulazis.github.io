@@ -1,0 +1,46 @@
+name: Update Blog Posts
+
+on:
+  # Tiap hari jam 05:00 WIB (22:00 UTC)
+  schedule:
+    - cron: "0 22 * * *"
+
+  # Bisa trigger manual dari tab Actions
+  workflow_dispatch:
+
+  # Trigger kalau ada perubahan di script
+  push:
+    paths:
+      - "scripts/fetch-blogspot.js"
+      - ".github/workflows/update-blog.yml"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch & generate posts-auto.json
+        run: node scripts/fetch-blogspot.js
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dokumentasi/blog/posts-auto.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update posts-auto.json [skip ci]"
+            git push
+          fi

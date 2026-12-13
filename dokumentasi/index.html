@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dokumentasi — ar.abdulazis</title>
+  <meta name="description"
+    content="Dokumentasi & sumber belajar: artikel blog, ebook, dan video tutorial oleh Asep Ropi Abdul Azis (ar-abdulazis)." />
+  <meta name="author" content="Asep Ropi Abdul Azis" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ar-abdulazis.github.io/dokumentasi/" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="ar.abdulazis" />
+  <meta property="og:title" content="Dokumentasi — ar.abdulazis" />
+  <meta property="og:description"
+    content="Kumpulan artikel blog, ebook, dan video tutorial seputar web, otomasi, dan pola garmen." />
+  <meta property="og:url" content="https://ar-abdulazis.github.io/dokumentasi/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Dokumentasi — ar.abdulazis" />
+  <meta name="twitter:description"
+    content="Artikel blog, ebook, dan video tutorial seputar web, otomasi, dan pola garmen." />
+
+  <link rel="stylesheet" href="/assets/css/docs.css" />
+</head>
+<body>
+  <!-- Background FX -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="bg-fade" aria-hidden="true"></div>
+
+  <!-- Navigasi -->
+  <header class="site-header">
+    <nav class="container nav-wrapper" aria-label="Navigasi Dokumentasi">
+      <a href="/" class="brand" aria-label="Kembali ke beranda">
+        <span class="brand-prompt" aria-hidden="true">$</span>
+        <span class="brand-text">ar.abdulazis<span class="brand-cursor">_</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/" class="nav-back">
+          <span class="nav-back-arrow" aria-hidden="true">←</span>
+          <span>beranda</span>
+        </a>
+
+        <button id="theme-toggle" class="btn-icon" aria-label="Ubah tema" title="Ganti tema">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </nav>
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="docs-main">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-item">~</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-item breadcrumb-item--current">dokumentasi</span>
+      </nav>
+
+      <!-- Head -->
+      <div class="docs-head reveal">
+        <div class="docs-prompt">
+          <span class="prompt-symbol">$</span>
+          <span class="prompt-command">cd /dokumentasi</span>
+          <span class="prompt-cursor" aria-hidden="true">▋</span>
+        </div>
+
+        <h1 class="docs-title">Dokumentasi &amp; Sumber Belajar</h1>
+        <p class="docs-desc">
+          Kumpulan artikel, ebook, dan video yang saya tulis &amp; rekam
+          sepanjang perjalanan — dari web, otomasi, sampai pola garmen.
+          Semua terbuka untuk dipelajari, dibagikan, dan dikembangkan.
+        </p>
+      </div>
+
+      <!-- 3 Kartu -->
+      <div class="docs-grid">
+        <a href="/dokumentasi/blog/" class="docs-card reveal">
+          <div class="docs-card-head">
+            <span class="docs-card-icon" aria-hidden="true">📝</span>
+            <span class="docs-card-num">01</span>
+          </div>
+          <h2 class="docs-card-title">Blog</h2>
+          <p class="docs-card-desc">
+            Artikel teknis, catatan eksperimen, dan pelajaran yang saya temui
+            saat membangun proyek web, otomasi, dan garmen.
+          </p>
+          <div class="docs-card-meta">
+            <span class="docs-card-stat">
+              <span class="stat-num">12</span>
+              <span class="stat-label">artikel</span>
+            </span>
+            <span class="docs-card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="/dokumentasi/ebook/" class="docs-card reveal">
+          <div class="docs-card-head">
+            <span class="docs-card-icon" aria-hidden="true">📚</span>
+            <span class="docs-card-num">02</span>
+          </div>
+          <h2 class="docs-card-title">Ebook</h2>
+          <p class="docs-card-desc">
+            Perpustakaan ebook yang bisa dibaca langsung atau diunduh.
+            Sebagian gratis, sebagian tersedia lewat kontak.
+          </p>
+          <div class="docs-card-meta">
+            <span class="docs-card-stat">
+              <span class="stat-num">5</span>
+              <span class="stat-label">ebook</span>
+            </span>
+            <span class="docs-card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a href="/dokumentasi/video/" class="docs-card reveal">
+          <div class="docs-card-head">
+            <span class="docs-card-icon" aria-hidden="true">🎬</span>
+            <span class="docs-card-num">03</span>
+          </div>
+          <h2 class="docs-card-title">Video</h2>
+          <p class="docs-card-desc">
+            Kumpulan tutorial video dari YouTube — lama maupun yang terbaru.
+            Diperbarui otomatis mengikuti channel.
+          </p>
+          <div class="docs-card-meta">
+            <span class="docs-card-stat">
+              <span class="stat-num">28</span>
+              <span class="stat-label">video</span>
+            </span>
+            <span class="docs-card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Footer info -->
+      <div class="docs-footer reveal">
+        <span class="docs-footer-key">// terakhir diperbarui</span>
+        <span class="docs-footer-val" id="docs-updated">13 Desember 2026</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">© 2026 asep ropi abdul azis · dibangun dengan teliti</p>
+      <a href="/" class="footer-link">kembali ke beranda →</a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>
