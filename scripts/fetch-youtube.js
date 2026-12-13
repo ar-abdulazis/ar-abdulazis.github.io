@@ -3,6 +3,8 @@
  * fetch-youtube.js
  * Fetch RSS YouTube → generate videos.json
  *
+ * Channel: YouTobox (UCwDJLyIIxHKHEn-dmYWtDuw)
+ *
  * Cara pakai:
  *   node scripts/fetch-youtube.js
  *
@@ -14,34 +16,38 @@ const fs = require("fs");
 const path = require("path");
 
 // ============================================================
-// KONFIGURASI — GANTI CHANNEL_ID DENGAN MILIK ANDA
+// KONFIGURASI — CHANNEL YOUTUBE ANDA
 // ============================================================
-const CHANNEL_ID = "UCxxxxxxxxxxxxxxxxxxxxx"; // ← GANTI INI
-const CHANNEL_HANDLE = "@ar.abdulazis"; // ← GANTI INI (opsional)
+const CHANNEL_ID = "UCwDJLyIIxHKHEn-dmYWtDuw";
+const CHANNEL_HANDLE = "@YouTobox";
 const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-const OUTPUT_PATH = path.join(
-  __dirname,
-  "..",
-  "dokumentasi",
-  "video",
-  "videos.json",
-);
+const OUTPUT_PATH = path.join(__dirname, "..", "dokumentasi", "video", "videos.json");
 
-// Mapping tag YouTube → kategori portfolio
-// (YouTube tidak punya "label" seperti Blogspot, jadi kita pakai keyword di judul)
+// Mapping keyword di judul/deskripsi → kategori portfolio
 const CATEGORY_KEYWORDS = {
-  tutorial: "tutorial",
-  cara: "tutorial",
+  "tutorial": "tutorial",
+  "cara": "tutorial",
   "how to": "tutorial",
-  review: "review",
-  ulasan: "review",
-  live: "live",
-  coding: "coding",
-  programming: "coding",
-  termux: "termux",
-  linux: "linux",
-  garmen: "garmen",
-  pola: "garmen",
+  "panduan": "tutorial",
+  "review": "review",
+  "ulasan": "review",
+  "live": "live",
+  "coding": "coding",
+  "programming": "coding",
+  "ngoding": "coding",
+  "termux": "termux",
+  "linux": "linux",
+  "garmen": "garmen",
+  "pola": "garmen",
+  "web": "web",
+  "html": "web",
+  "css": "web",
+  "javascript": "web",
+  "python": "coding",
+  "otomasi": "otomasi",
+  "automation": "otomasi",
+  "skrip": "otomasi",
+  "script": "otomasi",
 };
 
 // ============================================================
@@ -49,8 +55,7 @@ const CATEGORY_KEYWORDS = {
 // ============================================================
 
 /**
- * Parse XML sederhana (tanpa library)
- * Untuk RSS YouTube, struktur cukup sederhana
+ * Parse XML RSS YouTube (sederhana, tanpa library)
  */
 function parseXML(xml) {
   const entries = [];
@@ -61,21 +66,19 @@ function parseXML(xml) {
     const entryXml = match[1];
     const entry = {};
 
-    // ID
+    // ID video
     const idMatch = entryXml.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
     entry.videoId = idMatch ? idMatch[1] : "";
 
-    // Title
+    // Judul
     const titleMatch = entryXml.match(/<title>([^<]+)<\/title>/);
     entry.title = titleMatch ? decodeXML(titleMatch[1]) : "";
 
     // Link
     const linkMatch = entryXml.match(/<link rel="alternate" href="([^"]+)"/);
-    entry.url = linkMatch
-      ? linkMatch[1]
-      : `https://www.youtube.com/watch?v=${entry.videoId}`;
+    entry.url = linkMatch ? linkMatch[1] : `https://www.youtube.com/watch?v=${entry.videoId}`;
 
-    // Published
+    // Tanggal publish
     const pubMatch = entryXml.match(/<published>([^<]+)<\/published>/);
     entry.published = pubMatch ? pubMatch[1] : "";
 
@@ -85,10 +88,8 @@ function parseXML(xml) {
       ? thumbMatch[1]
       : `https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg`;
 
-    // Description
-    const descMatch = entryXml.match(
-      /<media:description>([\s\S]*?)<\/media:description>/,
-    );
+    // Deskripsi
+    const descMatch = entryXml.match(/<media:description>([\s\S]*?)<\/media:description>/);
     entry.description = descMatch ? decodeXML(descMatch[1]) : "";
 
     // Views (dari media:statistics)
@@ -96,11 +97,13 @@ function parseXML(xml) {
     entry.views = viewsMatch ? parseInt(viewsMatch[1], 10) : 0;
 
     // Rating (dari media:starRating)
-    const ratingMatch = entryXml.match(
-      /<media:starRating count="(\d+)" average="([\d.]+)"/,
-    );
+    const ratingMatch = entryXml.match(/<media:starRating count="(\d+)" average="([\d.]+)"/);
     entry.ratingCount = ratingMatch ? parseInt(ratingMatch[1], 10) : 0;
     entry.rating = ratingMatch ? parseFloat(ratingMatch[2]) : 0;
+
+    // Durasi (dari yt:duration)
+    const durMatch = entryXml.match(/<yt:duration seconds="(\d+)"/);
+    entry.durationSeconds = durMatch ? parseInt(durMatch[1], 10) : 0;
 
     entries.push(entry);
   }
@@ -122,27 +125,13 @@ function decodeXML(str) {
 }
 
 /**
- * Tentukan kategori dari judul & deskripsi
+ * Format durasi detik → "M:SS" atau "H:MM:SS"
  */
-function detectCategory(title, description) {
-  const text = `${title} ${description}`.toLowerCase();
-  for (const [keyword, category] of Object.entries(CATEGORY_KEYWORDS)) {
-    if (text.includes(keyword)) return category;
-  }
-  return "lainnya";
-}
-
-/**
- * Format durasi dari ISO 8601 (PT1H2M3S) → "1:02:03"
- * (YouTube RSS tidak selalu punya durasi, tapi kalau ada kita parse)
- */
-function formatDuration(isoDuration) {
-  if (!isoDuration) return "";
-  const match = isoDuration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-  if (!match) return "";
-  const h = parseInt(match[1] || "0", 10);
-  const m = parseInt(match[2] || "0", 10);
-  const s = parseInt(match[3] || "0", 10);
+function formatDuration(seconds) {
+  if (!seconds || seconds < 1) return "";
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
   if (h > 0) {
     return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
@@ -150,21 +139,14 @@ function formatDuration(isoDuration) {
 }
 
 /**
- * Ambil durasi dari XML (kalau ada)
+ * Deteksi kategori dari judul & deskripsi
  */
-function extractDuration(entryXml) {
-  const match = entryXml.match(/<yt:duration seconds="(\d+)"/);
-  if (match) {
-    const total = parseInt(match[1], 10);
-    const h = Math.floor(total / 3600);
-    const m = Math.floor((total % 3600) / 60);
-    const s = total % 60;
-    if (h > 0) {
-      return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-    return `${m}:${String(s).padStart(2, "0")}`;
+function detectCategory(title, description) {
+  const text = `${title} ${description}`.toLowerCase();
+  for (const [keyword, category] of Object.entries(CATEGORY_KEYWORDS)) {
+    if (text.includes(keyword)) return category;
   }
-  return "";
+  return "lainnya";
 }
 
 // ============================================================
@@ -196,18 +178,10 @@ async function main() {
 
     console.log(`📹 Found ${entries.length} videos`);
 
-    // Parse durasi dari XML mentah (per entry)
-    const entryRegex = /<entry>([\s\S]*?)<\/entry>/g;
-    const rawEntries = [];
-    let match;
-    while ((match = entryRegex.exec(xml)) !== null) {
-      rawEntries.push(match[1]);
-    }
-
     const videos = entries
-      .map((entry, idx) => {
-        const duration = extractDuration(rawEntries[idx] || "");
+      .map((entry) => {
         const category = detectCategory(entry.title, entry.description);
+        const date = entry.published ? entry.published.split("T")[0] : "";
 
         return {
           id: entry.videoId,
@@ -215,9 +189,9 @@ async function main() {
           url: entry.url,
           thumbnail: entry.thumbnail,
           description: entry.description,
-          published: entry.published.split("T")[0],
-          date: entry.published.split("T")[0],
-          duration,
+          published: entry.published,
+          date,
+          duration: formatDuration(entry.durationSeconds),
           views: entry.views,
           category,
         };
@@ -245,6 +219,17 @@ async function main() {
     console.log(`✅ Generated: ${OUTPUT_PATH}`);
     console.log(`📊 Total: ${videos.length} videos`);
     console.log(`🕐 Last updated: ${output.last_updated}`);
+
+    // Tampilkan ringkasan
+    if (videos.length > 0) {
+      console.log("\n📋 Video terbaru:");
+      videos.slice(0, 5).forEach((v, i) => {
+        console.log(`   ${i + 1}. ${v.title} (${v.date})`);
+      });
+      if (videos.length > 5) {
+        console.log(`   ... dan ${videos.length - 5} video lainnya`);
+      }
+    }
   } catch (err) {
     console.error("❌ Error:", err.message);
     process.exit(1);
