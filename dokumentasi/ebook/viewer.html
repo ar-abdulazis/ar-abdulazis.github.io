@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Baca Ebook — Dokumentasi | ar.abdulazis</title>
+  <meta name="description" content="Baca ebook langsung di browser." />
+  <meta name="robots" content="noindex, follow" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+  <link rel="stylesheet" href="/assets/css/docs.css" />
+  <link rel="stylesheet" href="/assets/css/ebook.css" />
+  <link rel="stylesheet" href="/assets/css/ebook-viewer.css" />
+</head>
+<body class="viewer-body">
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="bg-fade" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="container nav-wrapper" aria-label="Navigasi Viewer">
+      <a href="/" class="brand" aria-label="Kembali ke beranda">
+        <span class="brand-prompt" aria-hidden="true">$</span>
+        <span class="brand-text">ar.abdulazis<span class="brand-cursor">_</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/dokumentasi/ebook/" class="nav-back">
+          <span class="nav-back-arrow" aria-hidden="true">←</span>
+          <span>ebook</span>
+        </a>
+
+        <button id="theme-toggle" class="btn-icon" aria-label="Ubah tema" title="Ganti tema">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="viewer-main">
+    <div class="viewer-layout">
+      <!-- Sidebar info -->
+      <aside class="viewer-sidebar" id="viewer-sidebar">
+        <div class="viewer-info">
+          <span class="viewer-badge" id="viewer-badge">GRATIS</span>
+          <h1 class="viewer-title" id="viewer-title">Memuat...</h1>
+          <p class="viewer-excerpt" id="viewer-excerpt"></p>
+
+          <div class="viewer-meta" id="viewer-meta"></div>
+
+          <div class="viewer-highlights" id="viewer-highlights"></div>
+
+          <div class="viewer-testimonial" id="viewer-testimonial" hidden></div>
+
+          <div class="viewer-guarantee" id="viewer-guarantee" hidden></div>
+
+          <div class="viewer-actions" id="viewer-actions"></div>
+        </div>
+      </aside>
+
+      <!-- PDF viewer -->
+      <div class="viewer-content">
+        <div class="viewer-toolbar">
+          <span class="viewer-filename" id="viewer-filename">-</span>
+          <a href="#" id="viewer-download" class="viewer-download" target="_blank" rel="noopener noreferrer" hidden>
+            unduh ↗
+          </a>
+        </div>
+
+        <div class="viewer-frame-wrap">
+          <iframe id="viewer-frame" class="viewer-frame" title="PDF Viewer"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/assets/js/docs.js"></script>
+  <script src="/assets/js/ebook-viewer.js"></script>
+</body>
+</html>

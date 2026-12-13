@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ebook — Dokumentasi | ar.abdulazis</title>
+  <meta name="description" content="Perpustakaan ebook — gratis dan premium. Baca langsung, unduh yang gratis, atau beli yang premium via Lynk.id." />
+  <meta name="author" content="Asep Ropi Abdul Azis" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ar-abdulazis.github.io/dokumentasi/ebook/" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+  <link rel="stylesheet" href="/assets/css/docs.css" />
+  <link rel="stylesheet" href="/assets/css/ebook.css" />
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="bg-fade" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="container nav-wrapper" aria-label="Navigasi Ebook">
+      <a href="/" class="brand" aria-label="Kembali ke beranda">
+        <span class="brand-prompt" aria-hidden="true">$</span>
+        <span class="brand-text">ar.abdulazis<span class="brand-cursor">_</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/dokumentasi/" class="nav-back">
+          <span class="nav-back-arrow" aria-hidden="true">←</span>
+          <span>dokumentasi</span>
+        </a>
+
+        <button id="theme-toggle" class="btn-icon" aria-label="Ubah tema" title="Ganti tema">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </nav>
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="docs-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb-item">~</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="/dokumentasi/" class="breadcrumb-item">dokumentasi</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-item breadcrumb-item--current">ebook</span>
+      </nav>
+
+      <div class="docs-head reveal">
+        <div class="docs-prompt">
+          <span class="prompt-symbol">$</span>
+          <span class="prompt-command">find ebooks/ -name "*.pdf"</span>
+          <span class="prompt-cursor" aria-hidden="true">▋</span>
+        </div>
+
+        <h1 class="docs-title">Perpustakaan Ebook</h1>
+        <p class="docs-desc">
+          Kumpulan ebook yang saya tulis — sebagian gratis, sebagian premium.
+          Ebook gratis bisa langsung dibaca &amp; diunduh. Ebook premium
+          tersedia lewat <a href="https://lynk.id" target="_blank" rel="noopener noreferrer" class="inline-link">Lynk.id</a> —
+          aman, otomatis, dan mendukung pembayaran lokal.
+        </p>
+      </div>
+
+      <div class="ebook-toolbar reveal">
+        <div class="ebook-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="ebook-search" class="search-input"
+            placeholder="cari ebook..." aria-label="Cari ebook" />
+        </div>
+
+        <div class="ebook-filters" id="ebook-filters" role="group" aria-label="Filter kategori">
+          <button type="button" class="filter-btn is-active" data-filter="all">semua</button>
+        </div>
+      </div>
+
+      <div class="ebook-grid" id="ebook-grid">
+        <div class="ebook-empty">
+          <span class="empty-icon" aria-hidden="true">⏳</span>
+          <p class="empty-text">memuat ebook...</p>
+        </div>
+      </div>
+
+      <div class="docs-footer reveal">
+        <span class="docs-footer-key">// total</span>
+        <span class="docs-footer-val" id="ebook-count">0 ebook</span>
+        <span class="docs-footer-key">·</span>
+        <span class="docs-footer-key">terakhir diperbarui</span>
+        <span class="docs-footer-val" id="ebook-updated">-</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">© 2026 asep ropi abdul azis · dibangun dengan teliti</p>
+      <a href="/dokumentasi/" class="footer-link">← dokumentasi</a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/docs.js"></script>
+  <script src="/assets/js/ebook.js"></script>
+</body>
+</html>
