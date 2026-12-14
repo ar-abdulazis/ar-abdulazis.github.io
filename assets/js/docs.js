@@ -86,6 +86,7 @@
      5. BACKGROUND FX — Binary Reveal + ASCII Shimmer + Pixel Dissolve
      (identik dengan index.html)
      ========================================================== */
+   /* ==========================================================
   const canvas = document.getElementById("fx-canvas");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -432,4 +433,5 @@
       animId = requestAnimationFrame(draw);
     }
   }
+       ========================================================== */
 })();

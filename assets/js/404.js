@@ -44,6 +44,7 @@
      3. BACKGROUND FX — Binary Reveal + ASCII Shimmer + Pixel Dissolve
      (sama persis dengan index.html)
      ========================================================== */
+  /* ==========================================================
   const fxCanvas = document.getElementById("fx-canvas");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -390,6 +391,7 @@
       fxAnimId = requestAnimationFrame(fxDraw);
     }
   }
+       ========================================================== */
 
   /* ==========================================================
      4. GAME BINARY RUNNER

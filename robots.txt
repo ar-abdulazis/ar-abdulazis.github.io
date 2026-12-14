@@ -1,9 +1,9 @@
 # ============================================================
 # robots.txt — ar.abdulazis.github.io
-# Terakhir diperbarui: 2026-12-13
+# Terakhir diperbarui: 2026-12-14
 # ============================================================
 
-# Izinkan semua crawler mengakses semua halaman publik
+# Izinkan semua crawler mengakses halaman publik
 User-agent: *
 Allow: /
 
@@ -15,13 +15,16 @@ Allow: /
 Disallow: /assets/
 Disallow: /.github/
 Disallow: /node_modules/
+Disallow: /scripts/
 
-# File yang tidak relevan untuk publik
+# File JSON (hanya untuk konsumsi internal halaman)
 Disallow: /*.json$
-Disallow: /*.xml$
 
 # Halaman 404 jangan di-index
 Disallow: /404.html
+
+# Halaman viewer PDF (noindex sudah di meta, tapi double protection)
+Disallow: /dokumentasi/ebook/viewer.html
 
 # ============================================================
 # Sitemap
