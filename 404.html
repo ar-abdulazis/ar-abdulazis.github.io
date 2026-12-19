@@ -12,64 +12,71 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  
+
   <link rel="stylesheet" href="/assets/css/404.css" />
 </head>
 <body>
   <!-- Background: Binary Reveal + ASCII Shimmer + Pixel Dissolve -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div class="bg-fade" aria-hidden="true"></div>
-  
+
   <!-- Tombol tema -->
-  <button id="theme-toggle" class="btn-icon theme-btn" aria-label="Ubah tema" title="Ganti tema">
-    <span class="icon-sun" aria-hidden="true">☀</span>
-    <span class="icon-moon" aria-hidden="true">◐</span>
-  </button>
-<main class="error-page">
-  <div class="container">
-    <!-- Kode error -->
-    <div class="error-head">
-      <span class="error-prompt">$</span>
-      <span class="error-code">404</span>
-      <span class="error-cursor" aria-hidden="true">▋</span>
+  <div class="theme-toggle-wrap">
+    <button id="theme-toggle" class="btn-icon theme-toggle" aria-label="Ubah tema" title="Ganti tema">
+      <span class="theme-icon icon-sun" aria-hidden="true">☼</span>
+      <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
+      <span class="theme-icon icon-system" aria-hidden="true">▣</span>
+      <span class="theme-label" id="theme-label">System</span>
+    </button>
+  </div>
+
+  <main class="error-page">
+    <div class="container">
+
+      <!-- Kode error -->
+      <div class="error-head">
+        <span class="error-prompt">$</span>
+        <span class="error-code">404</span>
+        <span class="error-cursor" aria-hidden="true">▋</span>
       </div>
 
       <h1 class="error-title">Halaman tidak ditemukan</h1>
-      
+
       <p class="error-desc">
         Sepertinya halaman yang Anda cari sudah dipindahkan, dihapus,
         atau tidak pernah ada. Tapi jangan buru-buru pergi —
         sambil menunggu, mainkan game kecil ini dulu.
       </p>
-<!-- Game -->
-<div class="game-wrap">
-  <div class="game-header">
-    <div class="game-info">
-      <span class="game-label">binary_runner.exe</span>
-      <span class="game-hint">tekan <kbd>space</kbd> / <kbd>↑</kbd> / klik untuk lompat</span>
-    </div>
-    <div class="game-scores">
-      <span class="score-item">
-        <span class="score-key">HI</span>
-        <span class="score-val" id="score-high">00000</span>
-      </span>
-      <span class="score-item">
-        <span class="score-key">SCORE</span>
-        <span class="score-val" id="score-current">00000</span>
-      </span>
-    </div>
-  </div>
 
-  <div class="game-stage" id="game-stage">
-    <canvas id="game-canvas"></canvas>
+      <!-- Game -->
+      <div class="game-wrap">
+        <div class="game-header">
+          <div class="game-info">
+            <span class="game-label">binary_runner.exe</span>
+            <span class="game-hint">tekan <kbd>space</kbd> / <kbd>↑</kbd> / klik untuk lompat</span>
+          </div>
+          <div class="game-scores">
+            <span class="score-item">
+              <span class="score-key">HI</span>
+              <span class="score-val" id="score-high">00000</span>
+            </span>
+            <span class="score-item">
+              <span class="score-key">SCORE</span>
+              <span class="score-val" id="score-current">00000</span>
+            </span>
+          </div>
+        </div>
 
-    <!-- Overlay start -->
-    <div class="game-overlay" id="game-overlay">
-      <div class="overlay-content">
-        <span class="overlay-icon" aria-hidden="true">▶</span>
-        <p class="overlay-text">Tekan <kbd>space</kbd> atau klik untuk mulai</p>
-      </div>
-    </div>
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas"></canvas>
+
+          <!-- Overlay start -->
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-content">
+              <span class="overlay-icon" aria-hidden="true">▶</span>
+              <p class="overlay-text">Tekan <kbd>space</kbd> atau klik untuk mulai</p>
+            </div>
+          </div>
 
           <!-- Overlay game over -->
           <div class="game-overlay game-overlay--over" id="game-overlay-over" hidden>
@@ -80,7 +87,7 @@
               <p class="overlay-hint">tekan <kbd>space</kbd> / klik untuk main lagi</p>
             </div>
           </div>
-          </div>
+        </div>
 
         <div class="game-footer">
           <span class="game-credit">// dibuat dengan canvas &amp; sedikit kesabaran</span>
@@ -88,36 +95,37 @@
             reset hi
           </button>
         </div>
-        </div>
-        
-        <!-- Navigasi kembali -->
-        <div class="error-actions">
-          <a href="/" class="btn btn-primary">
-            <span class="btn-bracket">[</span>
-            <span>kembali ke beranda</span>
-            <span class="btn-bracket">]</span>
-          </a>
-          <a href="/#proyek" class="btn btn-ghost">
-            <span class="btn-bracket">[</span>
-            <span>lihat proyek</span>
-            <span class="btn-bracket">]</span>
-          </a>
-        </div>
-        
-        <!-- Info tambahan -->
-        <div class="error-info">
-          <span class="info-key">status</span>
-          <span class="info-sep">:</span>
-          <span class="info-val">404 — not found</span>
-          <span class="info-divider">·</span>
-          <span class="info-key">path</span>
-          <span class="info-sep">:</span>
-          <span class="info-val" id="error-path">/unknown</span>
-        </div>
-        </div>
-        </main>
+      </div>
+      
+      <!-- Navigasi kembali -->
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">
+          <span class="btn-bracket">[</span>
+          <span>kembali ke beranda</span>
+          <span class="btn-bracket">]</span>
+        </a>
+        <a href="/#proyek" class="btn btn-ghost">
+          <span class="btn-bracket">[</span>
+          <span>lihat proyek</span>
+          <span class="btn-bracket">]</span>
+        </a>
+      </div>
+      
+      <!-- Info tambahan -->
+      <div class="error-info">
+        <span class="info-key">status</span>
+        <span class="info-sep">:</span>
+        <span class="info-val">404 — not found</span>
+        <span class="info-divider">·</span>
+        <span class="info-key">path</span>
+        <span class="info-sep">:</span>
+        <span class="info-val" id="error-path">/unknown</span>
+      </div>
 
-<script src="/assets/js/fx-background.js"></script>
-<script src="/assets/js/404.js"></script>
+    </div>
+    </main>
+
+  <script src="/assets/js/fx-background.js"></script>
+  <script src="/assets/js/404.js"></script>
 </body>
 </html>

@@ -1,36 +1,75 @@
 (() => {
   "use strict";
 
-  /* ==========================================================
-     1. TEMA
+   /* ==========================================================
+     1. TEMA — Light / Dark / System
      ========================================================== */
   const htmlEl = document.documentElement;
   const toggleBtn = document.getElementById("theme-toggle");
   const STORAGE_KEY = "preferred-theme";
 
-  function applyTheme(theme) {
-    const valid = theme === "light" ? "light" : "dark";
+  const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)");
+
+  function applyTheme(mode) {
+    const valid = mode === "light" || mode === "dark" || mode === "system"
+      ? mode
+      : "system";
+
     htmlEl.setAttribute("data-theme", valid);
+
+    const labelEl = document.getElementById("theme-label");
+    if (labelEl) {
+      const labels = { light: "Light", dark: "Dark", system: "System" };
+      labelEl.textContent = labels[valid];
+    }
+
     if (toggleBtn) {
-      toggleBtn.setAttribute("aria-label", valid === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+      const labels = {
+        light: "Mode terang — klik untuk mode gelap",
+        dark: "Mode gelap — klik untuk mode sistem",
+        system: "Mode sistem — klik untuk mode terang",
+      };
+      toggleBtn.setAttribute("aria-label", labels[valid]);
+      toggleBtn.setAttribute("title", labels[valid]);
     }
   }
 
   let savedTheme = null;
   try { savedTheme = localStorage.getItem(STORAGE_KEY); } catch (_) {}
-  const initialTheme = savedTheme === "dark" || savedTheme === "light"
+
+  const initialMode = (savedTheme === "dark" || savedTheme === "light" || savedTheme === "system")
     ? savedTheme
-    : htmlEl.getAttribute("data-theme") || "dark";
-  applyTheme(initialTheme);
+    : "system";
+
+  applyTheme(initialMode);
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const current = htmlEl.getAttribute("data-theme");
+      let next;
+      if (current === "system") next = "light";
+      else if (current === "light") next = "dark";
+      else next = "system";
+
       applyTheme(next);
       try { localStorage.setItem(STORAGE_KEY, next); } catch (_) {}
     });
   }
 
+  systemPrefersDark.addEventListener("change", () => {
+    if (htmlEl.getAttribute("data-theme") === "system") {
+      applyTheme("system");
+    }
+  });
+
+  systemPrefersLight.addEventListener("change", () => {
+    if (htmlEl.getAttribute("data-theme") === "system") {
+      applyTheme("system");
+    }
+  });
+
+  
   /* ==========================================================
      2. MOBILE NAV
      ========================================================== */
