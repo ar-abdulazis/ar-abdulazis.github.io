@@ -229,7 +229,22 @@
   background: #1a1a1a;
 }
 
-/* Responsive */
+/* System mode — ikut OS untuk background PDF */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .viewer-frame {
+    background: #1a1a1a;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .viewer-frame {
+    background: #fff;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 900px) {
   .viewer-layout {
     grid-template-columns: 1fr;

@@ -949,77 +949,79 @@ button { font: inherit; color: inherit; cursor: pointer; }
     flex-direction: column;
     align-items: stretch;
   
-        .blog-search {
-          max-width: 100%;
-        }
+.blog-search {
+    max-width: 100%;
+  }
+
   .blog-filters {
     width: 100%;
     justify-content: center;
   
+
   .filter-btn {
     flex: 1;
     text-align: center;
     font-size: 0.68rem;
   
-        .blog-item {
-          padding: 1.25rem 1.15rem 1rem;
-        }
-    
-        .blog-item-title {
-          font-size: 1.05rem;
-    }
-    
-    /* ============================================================
-         SYSTEM MODE — ikut preferensi OS
-         ============================================================ */
-    @media (prefers-color-scheme: dark) {
-      [data-theme="system"] {
-        --bg: #0d1117;
-        --bg-elevated: #161b22;
-        --surface: #161b22;
-        --surface-2: #1c2128;
-        --border: #30363d;
-        --border-strong: #484f58;
-        --text: #e6edf3;
-        --text-muted: #8d96a0;
-        --text-dim: #6e7681;
-        --accent: #58a6ff;
-        --accent-2: #3fb950;
-        --accent-text: #0d1117;
-        --glow: rgba(88, 166, 255, 0.3);
-    
-        --fx-color: #3fb950;
-        --fx-bright: #7ee787;
-        --fx-ascii: #58a6ff;
-        --fx-pixel: #3fb950;
-        --fx-opacity: 0.45;
-        --fx-opacity-bright: 0.95;
-        --fx-glow: rgba(63, 185, 80, 0.7);
-      }
-    }
-    
-    @media (prefers-color-scheme: light) {
-      [data-theme="system"] {
-        --bg: #ffffff;
-        --bg-elevated: #f6f8fa;
-        --surface: #ffffff;
-        --surface-2: #f6f8fa;
-        --border: #d0d7de;
-        --border-strong: #afb8c1;
-        --text: #1f2328;
-        --text-muted: #59636e;
-        --text-dim: #818b98;
-        --accent: #0969da;
-        --accent-2: #1a7f37;
-        --accent-text: #ffffff;
-        --glow: rgba(9, 105, 218, 0.25);
-    
-        --fx-color: #000000;
-        --fx-bright: #000000;
-        --fx-ascii: #000000;
-        --fx-pixel: #000000;
-        --fx-opacity: 0.22;
-        --fx-opacity-bright: 0.55;
-        --fx-glow: rgba(0, 0, 0, 0.3);
+.blog-item {
+    padding: 1.25rem 1.15rem 1rem;
+  }
+
+  .blog-item-title {
+    font-size: 1.05rem;
+  }
+}
+/* ============================================================
+   SYSTEM MODE — ikut preferensi OS
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --bg: #0d1117;
+    --bg-elevated: #161b22;
+    --surface: #161b22;
+    --surface-2: #1c2128;
+    --border: #30363d;
+    --border-strong: #484f58;
+    --text: #e6edf3;
+    --text-muted: #8d96a0;
+    --text-dim: #6e7681;
+    --accent: #58a6ff;
+    --accent-2: #3fb950;
+    --accent-text: #0d1117;
+    --glow: rgba(88, 166, 255, 0.3);
+
+    --fx-color: #3fb950;
+    --fx-bright: #7ee787;
+    --fx-ascii: #58a6ff;
+    --fx-pixel: #3fb950;
+    --fx-opacity: 0.45;
+    --fx-opacity-bright: 0.95;
+    --fx-glow: rgba(63, 185, 80, 0.7);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    --bg: #ffffff;
+    --bg-elevated: #f6f8fa;
+    --surface: #ffffff;
+    --surface-2: #f6f8fa;
+    --border: #d0d7de;
+    --border-strong: #afb8c1;
+    --text: #1f2328;
+    --text-muted: #59636e;
+    --text-dim: #818b98;
+    --accent: #0969da;
+    --accent-2: #1a7f37;
+    --accent-text: #ffffff;
+    --glow: rgba(9, 105, 218, 0.25);
+
+    --fx-color: #000000;
+    --fx-bright: #000000;
+    --fx-ascii: #000000;
+    --fx-pixel: #000000;
+    --fx-opacity: 0.22;
+    --fx-opacity-bright: 0.55;
+    --fx-glow: rgba(0, 0, 0, 0.3);
   }
 }
