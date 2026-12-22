@@ -3,129 +3,485 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>404 — Halaman tidak ditemukan | ar.abdulazis</title>
-  <meta name="description"
-    content="Halaman yang Anda cari tidak ditemukan. Sambil menunggu, mainkan game Binary Runner." />
-  <meta name="robots" content="noindex, follow" />
-
+  <title>404 — Space Adventure | ar.abdulazis</title>
+  <meta name="robots" content="noindex" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
-  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    .nf-wrap {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      place-items: center;
+      padding: clamp(2rem, 6vw, 4rem) 0;
+    }
+    .nf-card {
+      width: min(92%, 1120px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+    .nf-copy h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem;
+    }
+    .nf-copy h1 span { color: var(--accent); }
+    .nf-copy p { color: var(--text-muted); max-width: 48ch; margin-bottom: 1rem; }
+    .nf-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
-  <link rel="stylesheet" href="/assets/css/404.css" />
+    .space-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      box-shadow: 0 12px 32px -16px rgba(0,0,0,0.35);
+    }
+    .space-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .space-hud strong { color: var(--text); }
+    .space-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #05070c;
+    }
+    #space-canvas {
+      width: 100%; height: 100%; display: block;
+    }
+    .space-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(5,7,12,0.55);
+      color: #e6edf3;
+      font-family: var(--font-mono);
+      text-align: center;
+      padding: 1rem;
+      transition: opacity 0.25s ease;
+    }
+    .space-overlay.is-hidden { opacity: 0; pointer-events: none; }
+    .space-overlay h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .space-overlay p { font-size: 0.8rem; color: #b9c3cf; }
+    .space-keys {
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+    @media (max-width: 900px) {
+      .nf-card { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Background: Binary Reveal + ASCII Shimmer + Pixel Dissolve -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div class="bg-fade" aria-hidden="true"></div>
 
-  <!-- Tombol tema -->
-  <div class="theme-toggle-wrap">
-    <button id="theme-toggle" class="btn-icon theme-toggle" aria-label="Ubah tema" title="Ganti tema">
-      <span class="theme-icon icon-sun" aria-hidden="true">☼</span>
-      <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
-      <span class="theme-icon icon-system" aria-hidden="true">▣</span>
-      <span class="theme-label" id="theme-label">System</span>
-    </button>
-  </div>
-
-  <main class="error-page">
-    <div class="container">
-
-      <!-- Kode error -->
-      <div class="error-head">
-        <span class="error-prompt">$</span>
-        <span class="error-code">404</span>
-        <span class="error-cursor" aria-hidden="true">▋</span>
+  <header class="site-header" id="site-header">
+    <nav class="container nav-wrapper" aria-label="Navigasi Utama">
+      <a href="/" class="brand" aria-label="ar.abdulazis — Beranda">
+        <span class="brand-prompt" aria-hidden="true">$</span>
+        <span class="brand-text">ar.abdulazis<span class="brand-cursor">_</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">
+          <span class="btn-bracket">[</span><span>beranda</span><span class="btn-bracket">]</span>
+        </a>
       </div>
+    </nav>
+  </header>
 
-      <h1 class="error-title">Halaman tidak ditemukan</h1>
-
-      <p class="error-desc">
-        Sepertinya halaman yang Anda cari sudah dipindahkan, dihapus,
-        atau tidak pernah ada. Tapi jangan buru-buru pergi —
-        sambil menunggu, mainkan game kecil ini dulu.
-      </p>
-
-      <!-- Game -->
-      <div class="game-wrap">
-        <div class="game-header">
-          <div class="game-info">
-            <span class="game-label">binary_runner.exe</span>
-            <span class="game-hint">tekan <kbd>space</kbd> / <kbd>↑</kbd> / klik untuk lompat</span>
+  <main>
+    <section class="nf-wrap container">
+      <div class="nf-card">
+        <div class="nf-copy">
+          <span class="section-kicker">// 404 — halaman tidak ditemukan</span>
+          <h1>4<span>0</span>4</h1>
+          <p>
+            Halaman tidak ada di koordinat ini. Sementara mencari, bawa
+            <strong>pesawat luar angkasa</strong> menjelajah asteroid dan
+            bertahan selama mungkin. Skor tertinggi Anda akan diingat
+            di perangkat ini.
+          </p>
+          <div class="nf-actions">
+            <a href="/" class="btn btn-primary">
+              <span class="btn-bracket">[</span><span>kembali ke beranda</span><span class="btn-bracket">]</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="space-start">
+              <span class="btn-bracket">[</span><span>mulai / ulang</span><span class="btn-bracket">]</span>
+            </button>
           </div>
-          <div class="game-scores">
-            <span class="score-item">
-              <span class="score-key">HI</span>
-              <span class="score-val" id="score-high">00000</span>
-            </span>
-            <span class="score-item">
-              <span class="score-key">SCORE</span>
-              <span class="score-val" id="score-current">00000</span>
-            </span>
-          </div>
+          <p class="space-keys">
+            Kontrol: ← → ↑ ↓ atau W A S D · Tembak: Spasi / klik · Selamat bermain.
+          </p>
         </div>
 
-        <div class="game-stage" id="game-stage">
-          <canvas id="game-canvas"></canvas>
-
-          <!-- Overlay start -->
-          <div class="game-overlay" id="game-overlay">
-            <div class="overlay-content">
-              <span class="overlay-icon" aria-hidden="true">▶</span>
-              <p class="overlay-text">Tekan <kbd>space</kbd> atau klik untuk mulai</p>
-            </div>
+        <div class="space-shell">
+          <div class="space-hud">
+            <span>Skor: <strong id="space-score">0</strong></span>
+            <span>Nyawa: <strong id="space-lives">3</strong></span>
+            <span>Level: <strong id="space-level">1</strong></span>
+            <span>Terbaik: <strong id="space-best">0</strong></span>
           </div>
-
-          <!-- Overlay game over -->
-          <div class="game-overlay game-overlay--over" id="game-overlay-over" hidden>
-            <div class="overlay-content">
-              <span class="overlay-icon overlay-icon--over" aria-hidden="true">✕</span>
-              <p class="overlay-text">Game over</p>
-              <p class="overlay-sub" id="game-over-score">skor: 00000</p>
-              <p class="overlay-hint">tekan <kbd>space</kbd> / klik untuk main lagi</p>
+          <div class="space-canvas-wrap">
+            <canvas id="space-canvas"></canvas>
+            <div class="space-overlay" id="space-overlay">
+              <div>
+                <h2>Space Adventure</h2>
+                <p>Tekan <strong>mulai</strong> untuk berangkat.</p>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="game-footer">
-          <span class="game-credit">// dibuat dengan canvas &amp; sedikit kesabaran</span>
-          <button type="button" class="game-reset" id="game-reset" aria-label="Reset high score">
-            reset hi
-          </button>
-        </div>
-      </div>
-      
-      <!-- Navigasi kembali -->
-      <div class="error-actions">
-        <a href="/" class="btn btn-primary">
-          <span class="btn-bracket">[</span>
-          <span>kembali ke beranda</span>
-          <span class="btn-bracket">]</span>
-        </a>
-        <a href="/#proyek" class="btn btn-ghost">
-          <span class="btn-bracket">[</span>
-          <span>lihat proyek</span>
-          <span class="btn-bracket">]</span>
-        </a>
-      </div>
-      
-      <!-- Info tambahan -->
-      <div class="error-info">
-        <span class="info-key">status</span>
-        <span class="info-sep">:</span>
-        <span class="info-val">404 — not found</span>
-        <span class="info-divider">·</span>
-        <span class="info-key">path</span>
-        <span class="info-sep">:</span>
-        <span class="info-val" id="error-path">/unknown</span>
-      </div>
-
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2026 asep ropi abdul azis · 404 + space adventure</p>
     </div>
-    </main>
+  </footer>
 
   <script src="/assets/js/fx-background.js"></script>
-  <script src="/assets/js/404.js"></script>
+  <script>
+    /* ============================================================
+       SPACE ADVENTURE 404 — game mini
+       - Pesawat di bawah, kontrol panah / WASD / sentuh
+       - Tembak dengan Spasi atau klik/tap
+       - Asteroid jatuh makin cepat tiap level
+       - 3 nyawa, skor, best score di localStorage
+       - Visual ASCII + pixel glow selaras tema situs
+       ============================================================ */
+    (function () {
+      "use strict";
+
+      const cv = document.getElementById("space-canvas");
+      const ctx = cv.getContext("2d");
+      const scoreEl = document.getElementById("space-score");
+      const livesEl = document.getElementById("space-lives");
+      const levelEl = document.getElementById("space-level");
+      const bestEl  = document.getElementById("space-best");
+      const overlay = document.getElementById("space-overlay");
+      const startBtn= document.getElementById("space-start");
+
+      const BEST_KEY = "space404-best";
+
+      let W = 0, H = 0, DPR = 1;
+      function resize() {
+        const wrap = cv.parentElement;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = wrap.clientWidth;
+        H = wrap.clientHeight;
+        cv.width = Math.floor(W * DPR);
+        cv.height = Math.floor(H * DPR);
+        cv.style.width = W + "px";
+        cv.style.height = H + "px";
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener("resize", resize, { passive: true });
+
+      // ---------- State ----------
+      const state = {
+        running: false,
+        over: false,
+        score: 0,
+        lives: 3,
+        level: 1,
+        best: Number(localStorage.getItem(BEST_KEY) || 0),
+        ship: { x: 0, y: 0, w: 34, h: 26, speed: 240 },
+        bullets: [],
+        asteroids: [],
+        stars: [],
+        spawnTimer: 0,
+        spawnInterval: 1.0,
+        fireCooldown: 0,
+        keys: { left: false, right: false, up: false, down: false, fire: false },
+        t: 0,
+      };
+      bestEl.textContent = state.best;
+
+      function makeStars(n) {
+        state.stars = [];
+        for (let i = 0; i < n; i++) {
+          state.stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            s: 0.4 + Math.random() * 1.2,
+            v: 8 + Math.random() * 40,
+          });
+        }
+      }
+
+      function resetGame() {
+        state.running = true;
+        state.over = false;
+        state.score = 0;
+        state.lives = 3;
+        state.level = 1;
+        state.bullets = [];
+        state.asteroids = [];
+        state.spawnTimer = 0;
+        state.spawnInterval = 1.0;
+        state.fireCooldown = 0;
+        state.ship.x = W / 2;
+        state.ship.y = H - 50;
+        makeStars(90);
+        scoreEl.textContent = "0";
+        livesEl.textContent = "3";
+        levelEl.textContent = "1";
+        overlay.classList.add("is-hidden");
+      }
+
+      // ---------- Kontrol ----------
+      function onKey(e, down) {
+        const k = e.key.toLowerCase();
+        if (k === "arrowleft" || k === "a") state.keys.left = down;
+        if (k === "arrowright"|| k === "d") state.keys.right = down;
+        if (k === "arrowup"   || k === "w") state.keys.up = down;
+        if (k === "arrowdown" || k === "s") state.keys.down = down;
+        if (k === " " || k === "spacebar") {
+          state.keys.fire = down;
+          e.preventDefault();
+        }
+      }
+      window.addEventListener("keydown", (e) => onKey(e, true));
+      window.addEventListener("keyup", (e) => onKey(e, false));
+
+      // Sentuh / klik: tembak; geser untuk gerak
+      let pointerDown = false;
+      cv.addEventListener("pointerdown", (e) => {
+        pointerDown = true;
+        state.keys.fire = true;
+        const rect = cv.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        state.ship.x = Math.max(20, Math.min(W - 20, x));
+        state.ship.y = Math.max(20, Math.min(H - 20, y));
+      });
+      window.addEventListener("pointerup", () => {
+        pointerDown = false;
+        state.keys.fire = false;
+      });
+      cv.addEventListener("pointermove", (e) => {
+        if (!pointerDown) return;
+        const rect = cv.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        state.ship.x = Math.max(20, Math.min(W - 20, x));
+        state.ship.y = Math.max(20, Math.min(H - 20, y));
+      });
+
+      startBtn.addEventListener("click", () => {
+        resize();
+        resetGame();
+      });
+
+      // ---------- Spawn asteroid ----------
+      function spawnAsteroid() {
+        const size = 14 + Math.random() * 22;
+        const x = Math.random() * (W - size * 2) + size;
+        const base = 60 + state.level * 22;
+        const vy = base + Math.random() * 40;
+        state.asteroids.push({
+          x, y: -size,
+          r: size,
+          vy,
+          vx: (Math.random() - 0.5) * 40,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 2,
+          glyph: Math.random() < 0.5 ? "@" : "#",
+        });
+      }
+
+      // ---------- Update ----------
+      function update(dt) {
+        state.t += dt;
+
+        // bintang gerak
+        for (const s of state.stars) {
+          s.y += s.v * dt;
+          if (s.y > H) {
+            s.y = -2;
+            s.x = Math.random() * W;
+          }
+        }
+
+        if (!state.running || state.over) return;
+
+        // kapal
+        const sp = state.ship.speed;
+        if (state.keys.left)  state.ship.x -= sp * dt;
+        if (state.keys.right) state.ship.x += sp * dt;
+        if (state.keys.up)    state.ship.y -= sp * dt;
+        if (state.keys.down)  state.ship.y += sp * dt;
+        state.ship.x = Math.max(18, Math.min(W - 18, state.ship.x));
+        state.ship.y = Math.max(18, Math.min(H - 18, state.ship.y));
+
+        // tembak
+        state.fireCooldown -= dt;
+        if (state.keys.fire && state.fireCooldown <= 0) {
+          state.fireCooldown = 0.16;
+          state.bullets.push({
+            x: state.ship.x,
+            y: state.ship.y - 16,
+            vy: -420,
+          });
+        }
+
+        // peluru
+        for (let i = state.bullets.length - 1; i >= 0; i--) {
+          const b = state.bullets[i];
+          b.y += b.vy * dt;
+          if (b.y < -10) state.bullets.splice(i, 1);
+        }
+
+        // asteroid
+        state.spawnTimer -= dt;
+        if (state.spawnTimer <= 0) {
+          spawnAsteroid();
+          state.spawnTimer = state.spawnInterval;
+        }
+        for (let i = state.asteroids.length - 1; i >= 0; i--) {
+          const a = state.asteroids[i];
+          a.y += a.vy * dt;
+          a.x += a.vx * dt;
+          a.rot += a.vr * dt;
+          if (a.y - a.r > H + 20) {
+            state.asteroids.splice(i, 1);
+            // lolos asteroid → kurangi nyawa? Di sini lolos aman, hanya hilang.
+            continue;
+          }
+          // tabrakan peluru
+          for (let j = state.bullets.length - 1; j >= 0; j--) {
+            const b = state.bullets[j];
+            if (Math.hypot(b.x - a.x, b.y - a.y) < a.r + 4) {
+              state.bullets.splice(j, 1);
+              state.asteroids.splice(i, 1);
+              state.score += 10;
+              scoreEl.textContent = state.score;
+              // level naik tiap 100 poin
+              const lvl = 1 + Math.floor(state.score / 100);
+              if (lvl > state.level) {
+                state.level = lvl;
+                levelEl.textContent = lvl;
+                state.spawnInterval = Math.max(0.35, 1.0 - (lvl - 1) * 0.08);
+              }
+              break;
+            }
+          }
+          if (!state.asteroids[i]) continue;
+
+          // tabrakan kapal
+          if (
+            Math.hypot(state.ship.x - a.x, state.ship.y - a.y) <
+            a.r + 14
+          ) {
+            state.asteroids.splice(i, 1);
+            state.lives -= 1;
+            livesEl.textContent = state.lives;
+            if (state.lives <= 0) {
+              endGame();
+              return;
+            }
+          }
+        }
+      }
+
+      function endGame() {
+        state.running = false;
+        state.over = true;
+        if (state.score > state.best) {
+          state.best = state.score;
+          localStorage.setItem(BEST_KEY, String(state.best));
+          bestEl.textContent = state.best;
+        }
+        overlay.classList.remove("is-hidden");
+        overlay.innerHTML =
+          '<div><h2>Game Over</h2>' +
+          '<p>Skor: <strong>' + state.score + '</strong> · Terbaik: <strong>' +
+          state.best + '</strong></p>' +
+          '<p>Tekan <strong>mulai / ulang</strong> untuk bermain lagi.</p></div>';
+      }
+
+      // ---------- Render ----------
+      function draw() {
+        // Latar bintang
+        ctx.fillStyle = "#05070c";
+        ctx.fillRect(0, 0, W, H);
+        for (const s of state.stars) {
+          ctx.fillStyle = "rgba(230,237,243," + (0.3 + s.s * 0.3) + ")";
+          ctx.fillRect(s.x, s.y, s.s, s.s);
+        }
+
+        if (!state.running && !state.over) return;
+
+        // Asteroid — glyph ASCII + glow
+        for (const a of state.asteroids) {
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(a.rot);
+          ctx.font = "700 " + Math.round(a.r * 1.6) + "px ui-monospace, Menlo, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.shadowColor = "rgba(88,166,255,0.55)";
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = "#79c0ff";
+          ctx.fillText(a.glyph, 0, 0);
+          ctx.restore();
+        }
+
+        // Peluru
+        for (const b of state.bullets) {
+          ctx.fillStyle = "#7ee787";
+          ctx.fillRect(b.x - 1.5, b.y - 6, 3, 12);
+        }
+
+        // Kapal — panah ASCII + glow
+        ctx.save();
+        ctx.translate(state.ship.x, state.ship.y);
+        ctx.shadowColor = "rgba(126,231,135,0.7)";
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = "#7ee787";
+        ctx.font = "700 22px ui-monospace, Menlo, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("^", 0, -4);
+        ctx.fillText("A", 0, 12);
+        ctx.restore();
+      }
+
+      // ---------- Loop ----------
+      let lastT = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        update(dt);
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      resize();
+      makeStars(90);
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>
