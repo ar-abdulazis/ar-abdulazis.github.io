@@ -3,7 +3,7 @@
  * fetch-youtube.js
  * Fetch RSS YouTube → generate videos.json
  *
- * Channel: YouTobox (UCwDJLyIIxHKHEn-dmYWtDuw)
+ * Channel: Code Index (UC1Pwc34eZxlI6WO3U9qs49g)
  *
  * Cara pakai:
  *   node scripts/fetch-youtube.js
@@ -18,8 +18,8 @@ const path = require("path");
 // ============================================================
 // KONFIGURASI — CHANNEL YOUTUBE ANDA
 // ============================================================
-const CHANNEL_ID = "UCwDJLyIIxHKHEn-dmYWtDuw";
-const CHANNEL_HANDLE = "@YouTobox";
+const CHANNEL_ID = "UC1Pwc34eZxlI6WO3U9qs49g";
+const CHANNEL_HANDLE = "@codeindex-dev";
 const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const OUTPUT_PATH = path.join(__dirname, "..", "dokumentasi", "video", "videos.json");
 
